@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-11-27T16:49:41.816583+00:00",
-  "last_success": "2026-11-27T16:49:41.816583+00:00",
+  "last_run": "2026-11-28T15:40:52.034184+00:00",
+  "last_success": "2026-11-28T15:40:52.034184+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -196,10 +196,37 @@
       "date": "2026-11-22",
       "source": "BleepingComputer",
       "category": "vulnerability",
-      "kind": "feed",
+      "kind": "ai",
       "original_title": "Hackers exploit GL.iNet cloud flaw to infect routers, KVM devices",
       "excerpt": "GL.iNet has confirmed that hackers exploited a vulnerability in its cloud remote management services to install custom malware on customers' routers and KVM devices, with some affected users reporting backdoors and reverse shells giving remote access to infected devices. [...]",
-      "translations": {}
+      "translations": {
+        "fr": {
+          "title": "Des pirates exploitent une faille cloud GL.iNet pour infecter des routeurs",
+          "summary": "GL.iNet a confirmé que des pirates ont exploité une vulnérabilité dans ses services de gestion cloud pour installer des logiciels malveillants sur des routeurs et des boîtiers KVM de clients.",
+          "analysis": "Je retiens qu'un service cloud peut devenir une porte d'entrée pour attaquer des routeurs. Il faut vérifier les accès distants de nos équipements.",
+          "device": "routeurs et KVM"
+        },
+        "en": {
+          "title": "Hackers exploit GL.iNet cloud flaw to infect routers and KVM devices",
+          "summary": "GL.iNet confirmed hackers exploited a cloud remote management vulnerability to install custom malware on customer routers and KVM devices, leaving some with backdoors.",
+          "analysis": "I note that cloud management services can be used by attackers to compromise local hardware. We must monitor remote access features closely.",
+          "device": "routers and KVM devices"
+        },
+        "ar": {
+          "title": "مخترقون يستغلون ثغرة سحابية في أجهزة GL.iNet لإصابة الموجهات",
+          "summary": "أكدت شركة GL.iNet أن مخترقين استغلوا ثغرة في خدمات الإدارة السحابية لتثبيت برمجيات خبيثة على موجهات العملاء وأجهزة KVM.",
+          "analysis": "أستنتج أن الخدمات السحابية قد تكون نقطة ضعف لاستهداف الأجهزة المتصلة. يجب التحقق من أمان الإدارة عن بُعد.",
+          "device": "الموجهات وأجهزة KVM"
+        },
+        "zh": {
+          "title": "黑客利用GL.iNet云端漏洞感染路由器和KVM设备",
+          "summary": "GL.iNet确认黑客利用其云端远程管理漏洞，在客户的路由器和KVM设备上安装了自定义恶意软件。",
+          "analysis": "我注意到云端管理服务可能被黑客用来攻击本地硬件设备。我们需要检查网络设备的远程访问安全性。",
+          "device": "路由器和KVM设备"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-11-28T15:40:52.034184+00:00"
     },
     {
       "id": "9c3f2473640f00b5e047",
