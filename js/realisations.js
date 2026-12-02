@@ -3,37 +3,95 @@
 const projets = [
     {
         "id": "mycloud-ludik-serious",
-        "title": "MyCloud × Ludik&Serious · Maquette réseau sur Proxmox",
+        "title": "MyCloud × Ludik&Serious · Infrastructure multisite sur Proxmox",
         "period": "BTS 2 · 2026-2027",
         "categories": [
             "Réseau",
-            "Systèmes"
+            "Systèmes",
+            "Sécurité"
         ],
-        "summary": "Concevoir, tester et documenter en binôme la maquette réseau d’une entreprise sur Proxmox.",
+        "summary": "Infrastructure de deux sites sur 13 VM Proxmox : pare-feu Stormshield et OPNsense, Active Directory, intranet, mail, téléphonie, NAS, site web HTTPS en DMZ, supervision Zabbix et sauvegardes croisées.",
         "technologies": [
             "Proxmox",
-            "Virtualisation",
-            "Kanban"
+            "Stormshield",
+            "OPNsense",
+            "Windows Server",
+            "Debian",
+            "Apache",
+            "MariaDB",
+            "Postfix",
+            "Dovecot",
+            "Asterisk",
+            "Nextcloud",
+            "Zabbix",
+            "cron",
+            "rsync",
+            "SSH/SCP"
         ],
-        "context": "TP de deuxième année de BTS SIO réalisé en binôme (équipe SUPERCELL), commencé au lycée puis poursuivi à distance.",
-        "objective": "Construire une infrastructure réseau fonctionnelle sur Proxmox, la tester, puis la documenter.",
+        "context": "TP de deuxième année de BTS SIO, en collaboration SISR et SLAM, réalisé en binôme (équipe SUPERCELL) : maquette de l’infrastructure de MyCloud pour son client Ludik&Serious, répartie entre le siège de Pau et le datacenter de Bayonne. Commencé au lycée, poursuivi à distance.",
+        "objective": "Mettre en place une infrastructure multisite fonctionnelle sur Proxmox, protéger ses données par des sauvegardes automatisées, tester leur restauration et documenter l’ensemble.",
         "steps": [
             "Répartition des rôles : mon binôme sur la téléphonie et les postes clients, moi sur le reste de l’infrastructure.",
-            "Mise en place de la maquette sur Proxmox, au lycée puis à distance.",
-            "Tests de bout en bout de l’infrastructure.",
-            "Suivi des tâches sur un tableau Kanban.",
-            "Livrables : schéma réseau au format A4 et documentation technique."
+            "Création des 13 machines virtuelles sur Proxmox et des ponts réseau de chaque zone.",
+            "Configuration des pare-feu Stormshield et OPNsense en refus par défaut, avec NAT et redirections de ports.",
+            "Services de Pau : Active Directory, DNS et DHCP, intranet Apache, PHP et MariaDB, messagerie Postfix et Dovecot, messagerie instantanée Prosody (XMPP) et NAS Nextcloud.",
+            "Serveur web du client en DMZ (Apache, PHP 8.4) passé en HTTPS, relié à une base MariaDB isolée dans la zone BDD.",
+            "Supervision Zabbix 7.0 du site et de la base (ports 80 et 3306), avec alerte en cas de panne.",
+            "Sauvegardes de nuit avec cron : base Ludik exportée à 0 h 30 (mariadb-dump) puis envoyée au NAS de Pau à 1 h, configuration Asterisk archivée à 2 h (tar), données Nextcloud copiées à 3 h (rsync), ainsi que les fichiers du site.",
+            "Transferts sécurisés par SCP/SSH, avec des clés ed25519, sur le port 2222.",
+            "Sauvegardes croisées entre Pau et Bayonne, et coffre de sauvegarde MC-BKP-BAY avec un disque dédié de 50 Go.",
+            "Tests de restauration : base Ludik restaurée dans une base de test et données vérifiées, fichiers du site extraits et vérifiés, configuration Asterisk restaurée et vérifiée.",
+            "Suivi du projet sur un tableau Kanban, schéma réseau au format A4 et documentation technique."
         ],
-        "difficulty": "",
+        "difficulty": [
+            "Les sauvegardes de nuit n’arrivaient pas : le 25 novembre, ludik.sql datait encore du 14. ls -l a montré la date du fichier, crontab -l que la tâche existait, et uptime que la VM n’était allumée que depuis 45 minutes. Les VM étaient éteintes la nuit. J’ai relancé les sauvegardes à la main puis laissé les VM allumées : la nuit suivante, le fichier était daté de 01:00. Une tâche planifiée qui existe ne prouve pas qu’elle s’exécute : il faut vérifier la date des fichiers produits.",
+            "Une règle « pass all » placée en tête du pare-feu Stormshield court-circuitait toutes les autres règles : il a fallu la retirer pour revenir au refus par défaut.",
+            "Après le passage de la carte WAN d’OPNsense en E1000, l’option « Block private networks » s’était recochée et bloquait le réseau de la salle : je l’ai décochée.",
+            "Le réseau du lycée ne donnait Internet qu’aux adresses DHCP : les serveurs ont été installés en les branchant temporairement sur vmbr0.",
+            "Pendant l’installation web de Zabbix, la vérification « System locale » échouait : j’ai installé le paquet locales, ajouté en_US.UTF-8 dans /etc/locale.gen, lancé locale-gen puis redémarré Apache."
+        ],
+        "contribution": "J’ai pris en charge l’infrastructure hors téléphonie et postes clients, dont toute la chaîne de sauvegarde et de restauration. J’ai testé la restauration des données ; la reconstruction complète d’un serveur et la restauration complète d’une VM n’ont pas été testées. La documentation date du 19 novembre : le passage du site en HTTPS et la sauvegarde des fichiers du site ont été ajoutés le 26 novembre.",
+        "improvements": [
+            "Sauvegardes complètes des machines virtuelles avec vzdump, l’outil de sauvegarde de Proxmox.",
+            "Tests réguliers de restauration complète d’une machine virtuelle."
+        ],
         "skills": [
             1,
             4,
             5
         ],
-        "contribution": "J’ai pris en charge l’infrastructure de la maquette, hors téléphonie et postes clients, puis participé aux tests, au schéma réseau et à la documentation.",
         "pdf": "",
         "pdfExpected": "assets/docs/realisations/mycloud.pdf",
-        "group": "Systèmes & services"
+        "group": "Systèmes & services",
+        "architecture": [
+            "Pau, le siège (192.168.10.0/24) : pare-feu Stormshield (MC-FW-PAU), Active Directory, DNS et DHCP (MC-AD-PAU), intranet, mail et chat (MC-SRV-PAU), téléphonie Asterisk (MC-TEL-PAU), NAS Nextcloud (MC-NAS-PAU) et deux postes Windows 11 joints au domaine.",
+            "Bayonne, le datacenter : pare-feu OPNsense (MC-FW-BAY) et trois zones isolées. LAN 192.168.20.0/24 : supervision Zabbix, coffre de sauvegardes et poste des techniciens. DMZ 192.168.30.0/24 : serveur web de Ludik&Serious en HTTPS. BDD 192.168.40.0/24 : base MariaDB.",
+            "Segmentation par ponts Proxmox, un par zone, sans VLAN : les pare-feu filtrent entre les zones, en refus par défaut.",
+            "DNS : zone mycloud.local sur l’Active Directory à Pau, Unbound intégré à OPNsense à Bayonne. DHCP : Active Directory à Pau, OPNsense à Bayonne.",
+            "NAT pour l’accès à Internet, et redirections de ports : 80 et 443 pour le site, 2222 vers SSH pour les sauvegardes entre les sites."
+        ],
+        "mediaTitle": "Schémas et captures",
+        "media": [
+            {
+                "src": "../assets/img/realisations/mycloud-schema-reseau.webp",
+                "alt": "Schéma réseau MyCloud : sites de Pau et de Bayonne"
+            },
+            {
+                "src": "../assets/img/realisations/mycloud-schema-flux.webp",
+                "alt": "Schéma réseau MyCloud, page 2"
+            }
+        ],
+        "docs": [
+            {
+                "href": "../assets/docs/realisations/mycloud-documentation.pdf",
+                "label": "Ouvrir la documentation technique (PDF)"
+            },
+            {
+                "href": "../assets/docs/realisations/mycloud-schema-reseau.pdf",
+                "label": "Ouvrir le schéma réseau (PDF)"
+            }
+        ],
+        "docNote": "Les mots de passe de la maquette sont masqués dans la documentation publiée."
     },
     {
         "id": "ha-active-directory",
@@ -227,6 +285,139 @@ const projets = [
         "pdf": "",
         "pdfExpected": "assets/docs/realisations/fedora.pdf",
         "status": "Travaux pratiques",
+        "group": "Systèmes & services"
+    },
+    {
+        "id": "zabbix",
+        "title": "Zabbix · Supervision de TechNova",
+        "categories": [
+            "Systèmes",
+            "Réseau"
+        ],
+        "summary": "Superviser un serveur web Debian avec Zabbix 7.0 : ressources, disponibilité du site, alertes, tableau de bord et incident simulé.",
+        "technologies": [
+            "Zabbix 7.0",
+            "Debian",
+            "Apache",
+            "stress-ng"
+        ],
+        "context": "TP de supervision pour la PME fictive TechNova : un serveur Zabbix surveille le serveur web SRV-WEB.",
+        "objective": "Collecter les indicateurs du serveur, détecter les pannes du site et alerter avant qu’un problème n’affecte les utilisateurs.",
+        "steps": [
+            "Installation et configuration de l’agent Zabbix sur SRV-WEB (port 10050), avec démarrage automatique.",
+            "Ajout de l’hôte dans le groupe TechNova avec le modèle Linux by Zabbix agent, puis vérification de la collecte : disponibilité, processeur, mémoire et stockage.",
+            "Scénario web qui contrôle la page d’accueil chaque minute (code HTTP 200 attendu) et déclencheur « site HTTP indisponible ».",
+            "Seuil processeur fixé à 80 % pendant 5 minutes ; un test de charge avec stress-ng a porté le processeur à 91,15 %.",
+            "Seuil disque à 85 % d’espace utilisé : un fichier temporaire a porté le disque à 89,45 % et l’alerte s’est déclenchée. Seuil critique abaissé à 70 % pour la démonstration, avec la gravité Disaster.",
+            "Tableau de bord « Supervision TechNova » : disponibilité, processeur, mémoire, incidents en cours et état HTTP."
+        ],
+        "difficulty": "",
+        "contribution": "J’ai réalisé l’ensemble du TP, de l’installation de l’agent au tableau de bord, et documenté chaque étape avec mes captures.",
+        "skills": [
+            1,
+            2,
+            5
+        ],
+        "pdf": "",
+        "pdfExpected": "",
+        "group": "Systèmes & services",
+        "period": "BTS 2 · 2026-2027",
+        "results": [
+            "Incident simulé : arrêt d’Apache sur SRV-WEB. Zabbix a détecté l’indisponibilité du site alors que l’agent restait joignable.",
+            "Après le redémarrage d’Apache, l’alerte est passée de PROBLEM à RESOLVED : service revenu à OK trois minutes après la détection.",
+            "Alertes disque à 70 % et 85 % détectées. Pour le processeur, la surcharge a été mesurée, mais l’alerte déclenchée après 5 minutes reste à capturer."
+        ],
+        "mediaTitle": "Schémas et captures",
+        "media": [
+            {
+                "src": "../assets/img/realisations/zabbix-tableau-de-bord.webp",
+                "alt": "Tableau de bord Supervision TechNova"
+            },
+            {
+                "src": "../assets/img/realisations/zabbix-charge-processeur.webp",
+                "alt": "Charge processeur mesurée à 91,15 %"
+            },
+            {
+                "src": "../assets/img/realisations/zabbix-alerte-disque.webp",
+                "alt": "Alerte disque détectée"
+            }
+        ]
+    },
+    {
+        "id": "ansible",
+        "title": "Ansible · Déploiement automatisé de NGINX et de BIND9",
+        "period": "BTS 2 · 2026-2027",
+        "categories": [
+            "Systèmes"
+        ],
+        "summary": "Automatiser le déploiement de serveurs web NGINX et de deux serveurs DNS BIND9 sur Debian.",
+        "technologies": [
+            "Ansible",
+            "Jinja2",
+            "Debian 13",
+            "NGINX",
+            "BIND9",
+            "VirtualBox"
+        ],
+        "context": "Deux TP d’automatisation en deuxième année : un poste de contrôle Ansible pilote quatre serveurs Debian, deux serveurs web et deux serveurs DNS, sous VirtualBox.",
+        "objective": "Remplacer une installation manuelle par un déploiement automatisé et reproductible.",
+        "steps": [
+            "Préparation des serveurs : SSH, sudo, Python et clé SSH pour une connexion sans mot de passe.",
+            "Inventaire en deux groupes, web et dns, et commandes ad hoc : ping, hostname, df et installation de paquets.",
+            "TP 1 : playbook de déploiement de NGINX sur deux serveurs web, vérifié dans le navigateur.",
+            "TP 2 : playbook de déploiement de BIND9 sur deux serveurs DNS, avec des templates Jinja2 qui lisent les adresses dans l’inventaire, des contrôles named-checkconf et named-checkzone, et un handler qui redémarre le service named.",
+            "Tests DNS avec dig : les noms de la zone entreprise.local renvoient les bonnes adresses sur les deux serveurs.",
+            "Idempotence vérifiée : un second lancement du playbook affiche changed=0."
+        ],
+        "difficulty": [
+            "« sudo: not found » puis « sio is not in the sudoers file » : sudo a été installé et l’utilisateur ajouté au groupe sudo avec usermod -aG sudo sio.",
+            "« Host key verification failed » : j’ai ajouté les empreintes des serveurs dans known_hosts avec ssh-keyscan."
+        ],
+        "contribution": "J’ai réalisé les deux TP : préparation des serveurs, inventaire, playbooks, tests DNS et vérification de l’idempotence.",
+        "skills": [
+            1,
+            5
+        ],
+        "pdf": "",
+        "pdfExpected": "",
+        "group": "Systèmes & services"
+    },
+    {
+        "id": "docker-infratech",
+        "title": "Docker · Conteneurs pour InfraTech",
+        "period": "BTS 2 · 2026-2027",
+        "categories": [
+            "Systèmes",
+            "Web"
+        ],
+        "summary": "Publier un site dans un conteneur NGINX et construire une image personnalisée avec un Dockerfile, sur Debian 13.",
+        "technologies": [
+            "Docker",
+            "NGINX",
+            "Debian 13",
+            "Dockerfile"
+        ],
+        "context": "Évaluation du 16 novembre 2026 pour l’entreprise fictive InfraTech, sur une machine virtuelle Debian 13 en ligne de commande.",
+        "objective": "Utiliser Docker pour publier un site web et créer ses propres images.",
+        "steps": [
+            "Installation de Docker.",
+            "Déploiement d’un conteneur NGINX nommé intratech-web, publié sur le port 8080.",
+            "Montage du dossier du site (bind mount) : la page se modifie sans recréer le conteneur.",
+            "Vérification du fonctionnement avec curl.",
+            "Construction d’une image personnalisée avec un Dockerfile.",
+            "Gestion des images et des conteneurs avec les commandes Docker (ps, images, inspect, exec)."
+        ],
+        "difficulty": [
+            "L’installation de Docker échouait avec une erreur 404 Not Found : j’ai actualisé la liste des paquets avec apt update puis relancé l’installation.",
+            "La construction de l’image échouait car j’avais oublié le contexte de construction : j’ai corrigé la commande en docker build -t intratech-web-modifiee:v1 ."
+        ],
+        "contribution": "J’ai réalisé ces étapes sur ma machine virtuelle. Les parties du sujet sur Docker Hub, l’image Debian 13 et Redis ne sont pas présentées ici.",
+        "skills": [
+            1,
+            5
+        ],
+        "pdf": "",
+        "pdfExpected": "",
         "group": "Systèmes & services"
     },
     {
@@ -610,6 +801,84 @@ const projets = [
         "status": "Travaux pratiques"
     },
     {
+        "id": "wazuh-siem",
+        "title": "Wazuh · SIEM/XDR et réponse aux incidents",
+        "period": "BTS 2 · 2026-2027",
+        "categories": [
+            "Sécurité",
+            "Systèmes"
+        ],
+        "summary": "Déployer un SIEM/XDR, évaluer la sécurité de deux serveurs, puis détecter et bloquer automatiquement une attaque par force brute SSH.",
+        "technologies": [
+            "Wazuh",
+            "Debian",
+            "Windows Server",
+            "Kali Linux",
+            "Hydra",
+            "MITRE ATT&CK"
+        ],
+        "context": "Activités de cybersécurité sur l’entreprise fictive CUB. Sa DSI veut superviser la sécurité de deux serveurs, CubAD (Active Directory sous Windows) et CubDHCP (DHCP sous Debian), avec un serveur Wazuh et une machine Kali de test, dans un laboratoire isolé.",
+        "objective": "Centraliser les événements de sécurité, repérer les configurations vulnérables, puis détecter et contrer une attaque.",
+        "steps": [
+            "Installation de Wazuh sur un serveur Debian avec le script officiel : serveur (manager), indexeur et tableau de bord.",
+            "Déploiement des agents sur CubAD (Windows) et CubDHCP (Debian), puis vérification de leur remontée et de leurs versions.",
+            "Centralisation et analyse des journaux dans le tableau de bord.",
+            "Évaluation des configurations avec le module SCA, basé sur les référentiels CIS, et correction de configurations vulnérables en suivant les remédiations proposées.",
+            "Détection des vulnérabilités et recherche des CVE associées.",
+            "Chasse aux menaces et rapprochement des événements avec les tactiques et techniques MITRE ATT&CK.",
+            "Simulation d’une attaque par force brute SSH contre CubDHCP depuis Kali Linux avec Hydra, dans le laboratoire.",
+            "Identification des événements et des alertes générés, avec leur règle et leur niveau.",
+            "Réponse active : blocage temporaire de l’adresse IP de la machine de test pendant 180 secondes (commande firewall-drop, règle 5763), puis vérification du blocage."
+        ],
+        "difficulty": "",
+        "contribution": "J’ai réalisé les trois activités : installation du SIEM et des agents, évaluation et correction des configurations avec chasse aux menaces, puis simulation d’attaque et réponse active. Ce projet m’a fait pratiquer le travail d’un analyste SOC : surveiller, qualifier une alerte et réagir.",
+        "skills": [
+            1,
+            2
+        ],
+        "pdf": "",
+        "pdfExpected": "",
+        "group": "Réseaux & cybersécurité"
+    },
+    {
+        "id": "alpy",
+        "title": "ALPY · DynFi, Samba AD et WordPress",
+        "period": "BTS 1 · 2025-2026",
+        "categories": [
+            "Réseau",
+            "Systèmes",
+            "Sécurité"
+        ],
+        "summary": "Routeurs-pare-feu DynFi, contrôleur de domaine Samba AD et site WordPress sous NGINX, avec plusieurs pannes diagnostiquées et corrigées.",
+        "technologies": [
+            "DynFi",
+            "Samba AD",
+            "NGINX",
+            "WordPress",
+            "MariaDB",
+            "phpMyAdmin"
+        ],
+        "context": "Projet de BTS SIO réalisé au printemps 2026 : infrastructure d’entreprise combinant des routeurs-pare-feu DynFi, un contrôleur de domaine Samba et un serveur web.",
+        "objective": "Configurer les routeurs-pare-feu et les services réseau, mettre en place l’annuaire Samba AD et publier un site WordPress sous NGINX.",
+        "steps": [
+            "Configuration des routeurs-pare-feu DynFi : redirections NAT et règles de filtrage.",
+            "Mise en place d’un contrôleur de domaine Samba AD et de stratégies de groupe.",
+            "Paramètres du navigateur Edge appliqués par préférences de registre, les anciens modèles d’administration Edge Legacy n’étant pas pris en compte.",
+            "Déploiement de WordPress sous NGINX avec MariaDB, et publication de phpMyAdmin par un lien symbolique.",
+            "Configuration des accès d’administration à distance, SSH et RDP."
+        ],
+        "difficulty": "RDP restait inaccessible alors que le ping passait : les redirections NAT du routeur n’avaient pas de règle de filtrage associée, je l’ai ajoutée. gpupdate échouait à cause des permissions du SYSVOL : je les ai réinitialisées avec samba-tool ntacl sysvolreset. Après un changement d’adresse IP du serveur, WordPress ne fonctionnait plus correctement : j’ai mis à jour siteurl et home dans la table wp_options. SSH n’était pas installé sur le serveur de base de données : j’ai installé openssh-server.",
+        "contribution": "J’ai configuré les routeurs DynFi, l’annuaire Samba AD et le serveur web, puis diagnostiqué et corrigé les pannes décrites ci-dessus.",
+        "skills": [
+            1,
+            2,
+            5
+        ],
+        "pdf": "",
+        "pdfExpected": "",
+        "group": "Réseaux & cybersécurité"
+    },
+    {
         "id": "epicerie-du-monde",
         "title": "Site de l’Épicerie du monde",
         "categories": [
@@ -742,6 +1011,47 @@ const projets = [
         "pdf": "",
         "pdfExpected": "assets/docs/realisations/programmation.pdf",
         "status": "Travaux pratiques",
+        "group": "Web & bases de données"
+    },
+    {
+        "id": "veille-github-actions",
+        "title": "Veille automatisée · GitHub Actions",
+        "period": "Projet personnel · 2026",
+        "categories": [
+            "Web",
+            "Sécurité"
+        ],
+        "summary": "Automatiser la collecte de ma veille sur la sécurité des objets connectés et la publier chaque jour sur ce portfolio.",
+        "technologies": [
+            "GitHub Actions",
+            "Python",
+            "API Gemini",
+            "RSS",
+            "JSON",
+            "GitHub Pages"
+        ],
+        "context": "Ma veille technologique porte sur la sécurité des objets connectés. Pour la garder à jour, j’ai automatisé sa collecte directement dans le dépôt GitHub de ce portfolio.",
+        "objective": "Récupérer chaque jour les publications utiles de sources reconnues, les trier, les résumer et mettre à jour la page Veille sans intervention manuelle.",
+        "steps": [
+            "Workflow GitHub Actions planifié chaque matin, et relancé à chaque mise à jour du dépôt.",
+            "Script Python qui lit les flux RSS du CERT-FR, de la CISA, du NCSC, du Department of Justice, de Cloudflare, de BleepingComputer et de The Hacker News.",
+            "Filtrage par mots-clés pour ne garder que les objets connectés : caméras, routeurs, NAS, botnets, équipements industriels.",
+            "Contrôle de pertinence, résumé et traduction en quatre langues avec l’API Gemini ; la clé est stockée dans les secrets GitHub, jamais dans le code.",
+            "Mise à jour du fichier de données, enregistrement dans le dépôt et publication automatique sur GitHub Pages.",
+            "Tests automatiques du script avant chaque collecte, et tableau de l’état des sources sur la page Veille."
+        ],
+        "difficulty": "Le workflow était placé à la racine du dépôt et ne s’exécutait jamais : je l’ai déplacé dans .github/workflows. Le filtre retenait aussi des alertes sans lien avec les objets connectés, par exemple sur des VPN : je l’ai resserré et j’ai ajouté un contrôle de pertinence.",
+        "contribution": "J’ai conçu cette automatisation avec l’aide d’assistants IA, puis je l’ai déployée, configurée (secrets, permissions, publication), testée et corrigée.",
+        "link": {
+            "url": "https://github.com/IB-sio/portfolio-imrane-boumaza",
+            "label": "Voir le dépôt GitHub"
+        },
+        "skills": [
+            3,
+            6
+        ],
+        "pdf": "",
+        "pdfExpected": "",
         "group": "Web & bases de données"
     },
     {
@@ -944,7 +1254,7 @@ const projets = [
     reducedMotion.addEventListener('change', () => {
         if (reducedMotion.matches && closing) { clearTimeout(closeTimer); dialog.close(); }
     });
-    const featuredIds = ['ha-active-directory', 'pare-feu-pfsense', 'kali-metasploitable'];
+    const featuredIds = ['mycloud-ludik-serious', 'wazuh-siem', 'ha-active-directory', 'pare-feu-pfsense'];
     // Only match tools actually listed in a project's data. No substitute logos.
     const toolIcons = [
         [/^Windows Server/i,'windowsserver'], [/^Windows 11$|^Windows$/i,'windowsserver'],
@@ -970,7 +1280,22 @@ const projets = [
         const box = (x,y,w,lines) => `<g><rect x="${x}" y="${y}" width="${w}" height="${lines.length*22+20}" rx="6"/>${lines.map((t,i)=>`<text x="${x+w/2}" y="${y+25+i*22}" text-anchor="middle">${escapeHTML(t)}</text>`).join('')}</g>`;
         const line = d => `<path d="${d}"/>`;
         let content='',height=330;
-        if (id==='ha-active-directory') {
+        if (id==='mycloud-ludik-serious') {
+            height=410;
+            content=box(20,10,320,['Internet simulé · réseau de la salle'])+line('M180 52V70H94V90M180 70H266V90')+
+                box(16,90,156,['PAU · Stormshield','LAN 192.168.10.0/24'])+box(188,90,156,['Bayonne · OPNsense','LAN · DMZ · BDD'])+
+                line('M94 154V172M266 154V172')+
+                box(16,172,156,['AD · DNS · DHCP','Intranet · Mail · Chat','Asterisk · NAS'])+box(188,172,156,['Zabbix · Sauvegardes','Web HTTPS (DMZ)','MariaDB (BDD)'])+
+                line('M94 258V282H266V258M180 282V300')+
+                box(20,300,320,['Sauvegardes croisées','SCP/SSH · port 2222 · ed25519']);
+        } else if (id==='wazuh-siem') {
+            height=400;
+            content=box(20,10,320,['Serveur Wazuh · Debian','Manager · Indexeur · Tableau de bord'])+
+                line('M180 74V94H94V114M180 94H266V114')+
+                box(16,114,156,['CubAD · Windows','Agent Wazuh'])+box(188,114,156,['CubDHCP · Debian','Agent Wazuh'])+
+                line('M266 178V214')+box(188,214,156,['Kali · test Hydra (SSH)'])+
+                line('M266 256V292')+box(20,292,320,['Réponse active · IP bloquée 180 s']);
+        } else if (id==='ha-active-directory') {
             height=350;
             content=box(20,10,320,['VirtualBox · netvision.lan'])+line('M180 52V72H94V90M180 72H266V90')+
                 box(16,90,156,['SRV-DC1','172.31.3.49'])+box(188,90,156,['SRV-DC2','172.31.3.62'])+
@@ -1050,11 +1375,11 @@ const projets = [
         if (!project) return;
         opener = source || document.activeElement;
         const difficultyTitle = ['diagnostic-infrastructure', 'fedora', 'maintenance-pc'].includes(project.id) ? 'Problème rencontré et solution' : 'Difficultés et solutions';
-        detail.innerHTML = `${project.period?`<p class="eyebrow">${escapeHTML(project.period)}</p>`:''}<h2 id="project-title">${escapeHTML(project.title)}</h2><div class="badges">${project.technologies.map((tech) => `<span class="badge">${escapeHTML(tech)}</span>`).join('')}</div><h3>Contexte</h3><p>${escapeHTML(project.context)}</p><h3>Objectif</h3><p>${escapeHTML(project.objective)}</p><h3>Étapes et composants du projet</h3><ol>${project.steps.map((step) => `<li>${escapeHTML(step)}</li>`).join('')}</ol>${project.difficulty && !project.difficulty.startsWith('[À COMPLÉTER') && !project.difficulty.startsWith('Les difficultés rencontrées restent') ? `<h3>${escapeHTML(difficultyTitle)}</h3><p>${escapeHTML(project.difficulty)}</p>` : ''}${project.contribution && project.contribution !== project.objective && !project.contribution.startsWith('[À COMPLÉTER') ? `<h3>Ma contribution et les résultats</h3><p>${escapeHTML(project.contribution)}</p>` : ''}<h3>Compétences du Bloc 1</h3><ul>${project.skills.map((id) => `<li>${names[id]}</li>`).join('')}</ul><p class="notice">Retrouvez la correspondance complète avec le Bloc 1 sur la page Compétences.</p>`;
+        detail.innerHTML = `${project.period?`<p class="eyebrow">${escapeHTML(project.period)}</p>`:''}<h2 id="project-title">${escapeHTML(project.title)}</h2><div class="badges">${project.technologies.map((tech) => `<span class="badge">${escapeHTML(tech)}</span>`).join('')}</div><h3>Contexte</h3><p>${escapeHTML(project.context)}</p><h3>Objectif</h3><p>${escapeHTML(project.objective)}</p>${project.architecture?.length?`<h3>Architecture</h3><ul>${project.architecture.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>`:''}<h3>Étapes et composants du projet</h3><ol>${project.steps.map((step) => `<li>${escapeHTML(step)}</li>`).join('')}</ol>${Array.isArray(project.difficulty) ? (project.difficulty.length ? `<h3>${escapeHTML(difficultyTitle)}</h3><ul>${project.difficulty.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>` : '') : (project.difficulty && !project.difficulty.startsWith('[À COMPLÉTER') && !project.difficulty.startsWith('Les difficultés rencontrées restent') ? `<h3>${escapeHTML(difficultyTitle)}</h3><p>${escapeHTML(project.difficulty)}</p>` : '')}${project.results?.length?`<h3>Tests et résultats</h3><ul>${project.results.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>`:''}${project.contribution && project.contribution !== project.objective && !project.contribution.startsWith('[À COMPLÉTER') ? `<h3>Ma contribution et les résultats</h3><p>${escapeHTML(project.contribution)}</p>` : ''}${project.improvements?.length?`<h3>Améliorations envisagées</h3><ul>${project.improvements.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>`:''}<h3>Compétences du Bloc 1</h3><ul>${project.skills.map((id) => `<li>${names[id]}</li>`).join('')}</ul><p class="notice">Retrouvez la correspondance complète avec le Bloc 1 sur la page Compétences.</p>`;
         const diagram = architecture(project.id);
         if (diagram) detail.querySelector('.badges').insertAdjacentHTML('afterend', diagram);
         if(project.video){const figure=document.createElement('figure');figure.className='project-video';figure.innerHTML=`<video controls playsinline preload="metadata" poster="${escapeHTML(project.video.poster)}" aria-label="Démonstration du robot suiveur de ligne"><source src="${escapeHTML(project.video.src)}" type="video/mp4"></video><figcaption>Démonstration du robot suiveur de ligne</figcaption>`;detail.append(figure);}
-        if(project.media?.length){const gallery=document.createElement('div');gallery.className='project-media-grid';gallery.innerHTML=project.media.map(m=>`<figure><button class="gallery-trigger" type="button" data-gallery="${escapeHTML(m.src)}" aria-label="${escapeHTML(m.alt)}"><img src="${escapeHTML(m.src)}" alt="${escapeHTML(m.alt)}" loading="lazy"></button><figcaption>${escapeHTML(m.alt)}</figcaption></figure>`).join('');const heading=document.createElement('h3');heading.textContent='Photos du projet';detail.append(heading,gallery);}
+        if(project.media?.length){const gallery=document.createElement('div');gallery.className='project-media-grid';gallery.innerHTML=project.media.map(m=>`<figure><button class="gallery-trigger" type="button" data-gallery="${escapeHTML(m.src)}" aria-label="${escapeHTML(m.alt)}"><img src="${escapeHTML(m.src)}" alt="${escapeHTML(m.alt)}" loading="lazy"></button><figcaption>${escapeHTML(m.alt)}</figcaption></figure>`).join('');const heading=document.createElement('h3');heading.textContent=project.mediaTitle||'Photos du projet';detail.append(heading,gallery);}
         if (project.documentNote) { const note = document.createElement('p'); note.className = 'notice'; note.textContent = project.documentNote; detail.append(note); }
         if (project.pdf && /^[a-z0-9-]+\.pdf$/i.test(project.pdf)) {
             const link = document.createElement('a');
@@ -1063,6 +1388,13 @@ const projets = [
             link.target = '_blank'; link.rel = 'noopener noreferrer';
             link.textContent = project.pdfLabel || 'Ouvrir la documentation PDF';
             detail.append(link);
+        }
+        if (project.docs?.length) {
+            if (project.docNote) { const note = document.createElement('p'); note.className = 'notice'; note.textContent = project.docNote; detail.append(note); }
+            project.docs.filter(d => /^\.\.\/assets\/docs\/[a-z0-9/-]+\.pdf$/i.test(d.href)).forEach(d => { const link = document.createElement('a'); link.className = 'button'; link.href = d.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = d.label; detail.append(link); });
+        }
+        if (project.link && /^https:\/\//.test(project.link.url)) {
+            const link = document.createElement('a'); link.className = 'button'; link.href = project.link.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = project.link.label; detail.append(link);
         }
         if (project.id === 'epicerie-du-monde') {
             const link = document.createElement('a'); link.className = 'button'; link.href = 'stages.html#stage-1'; link.textContent = 'Lire le bilan du stage'; detail.append(link);

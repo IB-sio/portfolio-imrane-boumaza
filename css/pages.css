@@ -124,7 +124,7 @@
 
 /* Projets mis en avant et schémas : palette existante, aucune image illustrative ajoutée. */
 .featured-section { margin-block: 32px 48px; }
-.featured-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.featured-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
 .featured-card { min-width:0; display:flex; flex-direction:column; }
 .featured-card h3 { min-height:3.6em; }
 .featured-card > .button { margin-block-start:auto; align-self:flex-start; }
