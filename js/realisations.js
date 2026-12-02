@@ -2,6 +2,40 @@
 /* ===== DONNÉES : DUPLIQUER UN OBJET POUR AJOUTER UN PROJET ===== */
 const projets = [
     {
+        "id": "mycloud-ludik-serious",
+        "title": "MyCloud × Ludik&Serious · Maquette réseau sur Proxmox",
+        "period": "BTS 2 · 2026-2027",
+        "categories": [
+            "Réseau",
+            "Systèmes"
+        ],
+        "summary": "Concevoir, tester et documenter en binôme la maquette réseau d’une entreprise sur Proxmox.",
+        "technologies": [
+            "Proxmox",
+            "Virtualisation",
+            "Kanban"
+        ],
+        "context": "TP de deuxième année de BTS SIO réalisé en binôme (équipe SUPERCELL), commencé au lycée puis poursuivi à distance.",
+        "objective": "Construire une infrastructure réseau fonctionnelle sur Proxmox, la tester, puis la documenter.",
+        "steps": [
+            "Répartition des rôles : mon binôme sur la téléphonie et les postes clients, moi sur le reste de l’infrastructure.",
+            "Mise en place de la maquette sur Proxmox, au lycée puis à distance.",
+            "Tests de bout en bout de l’infrastructure.",
+            "Suivi des tâches sur un tableau Kanban.",
+            "Livrables : schéma réseau au format A4 et documentation technique."
+        ],
+        "difficulty": "",
+        "skills": [
+            1,
+            4,
+            5
+        ],
+        "contribution": "J’ai pris en charge l’infrastructure de la maquette, hors téléphonie et postes clients, puis participé aux tests, au schéma réseau et à la documentation.",
+        "pdf": "",
+        "pdfExpected": "assets/docs/realisations/mycloud.pdf",
+        "group": "Systèmes & services"
+    },
+    {
         "id": "ha-active-directory",
         "title": "NetVision · Haute disponibilité AD",
         "categories": [
@@ -994,6 +1028,7 @@ const projets = [
             card.className = 'card project-card';
             card.innerHTML = `<span class="eyebrow">${project.categories.map(escapeHTML).join(' / ')}</span><div class="project-icon" aria-hidden="true">${toolVisual(project)}</div><h3>${escapeHTML(project.title)}</h3><p>${escapeHTML(project.summary)}</p><div class="badges">${project.technologies.slice(0,4).map((tech) => `<span class="badge">${escapeHTML(tech)}</span>`).join('')}</div><button type="button" class="button small" data-project="${project.id}">Voir le projet<span class="sr-only"> : ${escapeHTML(project.title)}</span></button>`;
             if(project.media?.length){const photo=document.createElement('img');photo.className='project-cover';photo.src=project.media[0].src;photo.alt=project.media[0].alt;photo.loading='lazy';card.querySelector('.project-icon').replaceWith(photo);}
+            if(project.period){const period=document.createElement('span');period.className='badge project-period';period.textContent=project.period;card.querySelector('h3').before(period);}
             if(project.status==='En cours d’apprentissage'){const status=document.createElement('span');status.className='badge';status.textContent=project.status;card.querySelector('h3').before(status);}
             if(project.id==='epicerie-du-monde'){const logo=document.createElement('img');logo.className='company-logo';logo.src='../assets/img/stages/epicerie-du-monde-logo.webp';logo.alt='Logo de l’Épicerie du monde';logo.width=64;logo.height=64;card.querySelector('.project-icon').replaceWith(logo);} grid.append(card);
         });
@@ -1015,7 +1050,7 @@ const projets = [
         if (!project) return;
         opener = source || document.activeElement;
         const difficultyTitle = ['diagnostic-infrastructure', 'fedora', 'maintenance-pc'].includes(project.id) ? 'Problème rencontré et solution' : 'Difficultés et solutions';
-        detail.innerHTML = `<h2 id="project-title">${escapeHTML(project.title)}</h2><div class="badges">${project.technologies.map((tech) => `<span class="badge">${escapeHTML(tech)}</span>`).join('')}</div><h3>Contexte</h3><p>${escapeHTML(project.context)}</p><h3>Objectif</h3><p>${escapeHTML(project.objective)}</p><h3>Étapes et composants du projet</h3><ol>${project.steps.map((step) => `<li>${escapeHTML(step)}</li>`).join('')}</ol>${project.difficulty && !project.difficulty.startsWith('[À COMPLÉTER') && !project.difficulty.startsWith('Les difficultés rencontrées restent') ? `<h3>${escapeHTML(difficultyTitle)}</h3><p>${escapeHTML(project.difficulty)}</p>` : ''}${project.contribution && project.contribution !== project.objective && !project.contribution.startsWith('[À COMPLÉTER') ? `<h3>Ma contribution et les résultats</h3><p>${escapeHTML(project.contribution)}</p>` : ''}<h3>Compétences du Bloc 1</h3><ul>${project.skills.map((id) => `<li>${names[id]}</li>`).join('')}</ul><p class="notice">Retrouvez la correspondance complète avec le Bloc 1 sur la page Compétences.</p>`;
+        detail.innerHTML = `${project.period?`<p class="eyebrow">${escapeHTML(project.period)}</p>`:''}<h2 id="project-title">${escapeHTML(project.title)}</h2><div class="badges">${project.technologies.map((tech) => `<span class="badge">${escapeHTML(tech)}</span>`).join('')}</div><h3>Contexte</h3><p>${escapeHTML(project.context)}</p><h3>Objectif</h3><p>${escapeHTML(project.objective)}</p><h3>Étapes et composants du projet</h3><ol>${project.steps.map((step) => `<li>${escapeHTML(step)}</li>`).join('')}</ol>${project.difficulty && !project.difficulty.startsWith('[À COMPLÉTER') && !project.difficulty.startsWith('Les difficultés rencontrées restent') ? `<h3>${escapeHTML(difficultyTitle)}</h3><p>${escapeHTML(project.difficulty)}</p>` : ''}${project.contribution && project.contribution !== project.objective && !project.contribution.startsWith('[À COMPLÉTER') ? `<h3>Ma contribution et les résultats</h3><p>${escapeHTML(project.contribution)}</p>` : ''}<h3>Compétences du Bloc 1</h3><ul>${project.skills.map((id) => `<li>${names[id]}</li>`).join('')}</ul><p class="notice">Retrouvez la correspondance complète avec le Bloc 1 sur la page Compétences.</p>`;
         const diagram = architecture(project.id);
         if (diagram) detail.querySelector('.badges').insertAdjacentHTML('afterend', diagram);
         if(project.video){const figure=document.createElement('figure');figure.className='project-video';figure.innerHTML=`<video controls playsinline preload="metadata" poster="${escapeHTML(project.video.poster)}" aria-label="Démonstration du robot suiveur de ligne"><source src="${escapeHTML(project.video.src)}" type="video/mp4"></video><figcaption>Démonstration du robot suiveur de ligne</figcaption>`;detail.append(figure);}

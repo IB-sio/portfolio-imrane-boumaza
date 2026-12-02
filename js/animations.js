@@ -37,7 +37,7 @@
     case 'whoami':paragraph('Imrane Boumaza');paragraph('Alternance 2027 : cybersécurité, sécurité cloud, systèmes et réseaux.');break;
     case 'projets':addLink('NetVision · Haute disponibilité AD','pages/realisations.html#ha-active-directory');addLink('pfSense · Sécurisation complète d’un réseau','pages/realisations.html#pare-feu-pfsense');addLink('Audit de sécurité · Laboratoire Kali','pages/realisations.html#kali-metasploitable');break;
     case 'competences':addLink('Voir mes compétences','pages/competences.html');break;
-    case 'cv':{const language=['fr','en','ar','zh'].includes(root.lang)?root.lang:'fr';const link=addLink('Voir mon CV','assets/docs/cv/cv-imrane-boumaza-'+language+'.pdf?v=20261029-cv',true);link.click();break;}
+    case 'cv':{const language=['fr','en','ar','zh'].includes(root.lang)?root.lang:'fr';const link=addLink('Voir mon CV','assets/docs/cv/cv-imrane-boumaza-'+language+'.pdf?v=20261202-cv',true);link.click();break;}
     case 'contact':addLink('Me contacter','pages/contact.html');break;
     case 'veille':addLink('Veille IoT','pages/veille.html');break;
     case 'clear':intro.replaceChildren();log.replaceChildren();break;
