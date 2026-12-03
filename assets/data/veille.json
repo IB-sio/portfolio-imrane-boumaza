@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-03T19:48:00.833298+00:00",
-  "last_success": "2026-12-03T19:48:00.833298+00:00",
+  "last_run": "2026-12-03T20:27:19.756133+00:00",
+  "last_success": "2026-12-03T20:27:19.756133+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -42,7 +42,7 @@
     {
       "name": "U.S. Department of Justice",
       "url": "https://www.justice.gov/feeds/justice-news.xml?type%5Bpress_release%5D=press_release",
-      "ok": true,
+      "ok": false,
       "matches": 0
     },
     {
