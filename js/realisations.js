@@ -1387,7 +1387,7 @@ const projets = [
     reducedMotion.addEventListener('change', () => {
         if (reducedMotion.matches && closing) { clearTimeout(closeTimer); dialog.close(); }
     });
-    const featuredIds = ['mycloud-ludik-serious', 'ha-active-directory', 'wazuh-siem', 'ap-fruit'];
+    const featuredIds = ['mycloud-ludik-serious', 'zabbix', 'alpy', 'ap-fruit'];
     // Only match tools actually listed in a project's data. No substitute logos.
     const toolIcons = [
         [/^Windows Server/i,'windowsserver'], [/^Windows 11$|^Windows$/i,'windowsserver'],
@@ -1465,7 +1465,9 @@ const projets = [
                 'pile-lemp':[['Proxmox'],['VM Debian'],['NGINX · PHP-FPM','MariaDB'],['HTTPS · OpenSSL']],
                 'lemp-demenagement':[['Proxmox'],['VM Debian'],['NGINX · PHP-FPM','MariaDB'],['HTTPS · OpenSSL']],
                 'dmz-mangue':[['pfSense'],['DMZ · Debian 13'],['Apache · SSH · vsftpd']],
-                'nas-lycee':[['OpenMediaVault'],['SSD · Système','HDD · Stockage']]
+                'nas-lycee':[['OpenMediaVault'],['SSD · Système','HDD · Stockage']],
+                'zabbix':[['Serveur Zabbix 7.0'],['SRV-WEB · Debian · Apache','Agent Zabbix · port 10050'],['Scénario web · HTTP 200','Seuils processeur et disque'],['Tableau de bord Supervision TechNova']],
+                'alpy':[['Routeurs-pare-feu DynFi','NAT · filtrage'],['Samba AD · contrôleur de domaine','Stratégies de groupe'],['NGINX · WordPress','MariaDB · phpMyAdmin'],['Administration à distance · SSH · RDP']]
             };
             const rows=sequences[id];if(!rows)return '';
             let y=10;
