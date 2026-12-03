@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-03T13:40:48.902904+00:00",
-  "last_success": "2026-12-03T13:40:48.902904+00:00",
+  "last_run": "2026-12-03T13:42:19.465214+00:00",
+  "last_success": "2026-12-03T13:42:19.465214+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -272,10 +272,37 @@
       "date": "2026-11-21",
       "source": "BleepingComputer",
       "category": "incident",
-      "kind": "feed",
+      "kind": "ai",
       "original_title": "BADBOX botnet returns with record-breaking 40 billion daily ad requests",
       "excerpt": "The BADBOX malware found in a broad range of generic Android TV boxes has returned to large-scale ad-fraud operations following last year's disruptions. [...]",
-      "translations": {}
+      "translations": {
+        "fr": {
+          "title": "Le botnet BADBOX revient avec 40 milliards de requêtes publicitaires par jour",
+          "summary": "Le malware BADBOX, présent sur divers boîtiers Android TV génériques, est de retour dans des opérations de fraude publicitaire à grande échelle après les perturbations de l'an dernier.",
+          "analysis": "Je retiens qu'un simple boîtier TV bas de gamme peut être infecté et servir à des attaques mondiales. Il faut vérifier la sécurité des appareils connectés oubliés.",
+          "device": "Android TV boxes"
+        },
+        "en": {
+          "title": "BADBOX botnet returns with record-breaking 40 billion daily ad requests",
+          "summary": "The BADBOX malware found in a broad range of generic Android TV boxes has returned to large-scale ad-fraud operations following last year's disruptions.",
+          "analysis": "I note that a generic TV box can be infected and used for global attacks. We must check the security of forgotten connected devices on the network.",
+          "device": "Android TV boxes"
+        },
+        "ar": {
+          "title": "شبكة الروبوتات BADBOX تعود بـ 40 مليار طلب إعلاني يومياً",
+          "summary": "عادت برمجية BADBOX الضارة، الموجودة في مجموعة واسعة من أجهزة Android TV العامة، إلى عمليات الاحتيال الإعلاني واسعة النطاق بعد اضطرابات العام الماضي.",
+          "analysis": "ألاحظ أن جهاز تلفزيون قد يتم اختباسه واستخدامه في هجمات عالمية. يجب التحقق من أمان الأجهزة المتصلة المنسية في الشبكة.",
+          "device": "Android TV boxes"
+        },
+        "zh": {
+          "title": "BADBOX僵尸网络卷土重来，日均广告请求达创纪录的400亿次",
+          "summary": "在去年受到干扰后，存在于多种通用安卓电视盒中的BADBOX恶意软件再次卷土重来，开展大规模广告欺诈活动。",
+          "analysis": "我注意到普通的电视盒可能会被感染并用于全球攻击。我们必须检查网络中被忽视的联网设备的安全性。",
+          "device": "Android TV boxes"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-03T13:42:19.465214+00:00"
     },
     {
       "id": "2bf6e3b53184cd104c37",
