@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-03T18:51:22.035225+00:00",
-  "last_success": "2026-12-03T18:51:22.035225+00:00",
+  "last_run": "2026-12-03T19:14:42.637437+00:00",
+  "last_success": "2026-12-03T19:14:42.637437+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -42,7 +42,7 @@
     {
       "name": "U.S. Department of Justice",
       "url": "https://www.justice.gov/feeds/justice-news.xml?type%5Bpress_release%5D=press_release",
-      "ok": false,
+      "ok": true,
       "matches": 0
     },
     {
@@ -109,10 +109,37 @@
       "date": "2026-12-03",
       "source": "The Hacker News",
       "category": "incident",
-      "kind": "feed",
+      "kind": "ai",
       "original_title": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password",
       "excerpt": "A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement is network access to the controller's online services, the interface used to program and manage it. Thirteen of",
-      "translations": {}
+      "translations": {
+        "fr": {
+          "title": "Une faille critique dans CODESYS permet le piratage d'automates industriels",
+          "summary": "Une vulnérabilité critique dans le logiciel CODESYS Control permet à un attaquant d'exécuter du code à distance sur des automates programmables sans mot de passe, à condition d'avoir un accès réseau.",
+          "analysis": "Je retiens qu'un automate industriel exposé sur le réseau risque un contrôle total. Il faut vérifier la sécurisation des accès réseau.",
+          "device": "PLCs"
+        },
+        "en": {
+          "title": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers",
+          "summary": "A critical vulnerability in CODESYS Control runtime software allows remote attackers to execute code on programmable logic controllers without a password, requiring only network access.",
+          "analysis": "I note that exposed industrial controllers face remote takeover risks. Network access to management services must be strictly controlled.",
+          "device": "PLCs"
+        },
+        "ar": {
+          "title": "ثغرة حرجة في CODESYS تتيح للمخترقين السيطرة على المتحكمات الصناعية",
+          "summary": "تتيح ثغرة حرجة في برنامج التشغيل CODESYS Control للمهاجمين تنفيذ تعليمات برمجية على المتحكمات دون كلمة مرور، شريطة توفر اتصال بالشبكة.",
+          "analysis": "ألاحظ أن المتحكمات الصناعية المعرضة للشبكة تواجه خطر السيطرة الكاملة. يجب التحقق من تقييد الوصول لخدمات الإدارة.",
+          "device": "PLCs"
+        },
+        "zh": {
+          "title": "CODESYS现严重漏洞，黑客可无密码控制工业控制器",
+          "summary": "CODESYS Control运行软件中存在一个严重漏洞，攻击者只要拥有网络访问权限，就可以在无需密码的情况下在可编程逻辑控制器上执行代码。",
+          "analysis": "我注意到暴露在网络中的工业控制器面临完全控制的风险。必须严格限制对管理服务的网络访问。",
+          "device": "PLCs"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-03T19:14:42.637437+00:00"
     },
     {
       "id": "b6dcf4536bc0a74ffe80",
