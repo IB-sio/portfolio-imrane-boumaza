@@ -29,7 +29,7 @@
         png: ['image/png'], jpg: ['image/jpeg'], jpeg: ['image/jpeg']
     };
     let attachments = [], nextId = 0, selectionError = '';
-    form.action = 'https://formsubmit.co/' + encodeURIComponent(FORMSUBMIT_RECIPIENT);
+    form.action = 'https://formsubmit.co/' + FORMSUBMIT_RECIPIENT; // Adresse non encodée : FormSubmit attend le « @ » tel quel.
     form.querySelector('[name="_next"]').value = new URL('merci.html', location.href).href;
     submit.disabled = false;
 
