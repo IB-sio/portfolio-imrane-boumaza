@@ -32,7 +32,15 @@ jobs:
           git add assets/data/veille.json
           if ! git diff --cached --quiet; then
             git commit -m 'Actualiser la veille IoT'
-            git push
+            # Si un autre envoi est arrivé pendant la collecte, on récupère
+            # d’abord les changements du dépôt, puis on réessaie (3 fois maximum).
+            for essai in 1 2 3; do
+              git pull --rebase -X theirs origin main && git push && break
+              if [ "$essai" = 3 ]; then exit 1; fi
+              sleep $((essai * 10))
+            done
+          else
+            git pull --rebase origin main
           fi
       - name: Préparer le site public
         run: |
