@@ -159,3 +159,25 @@
 .cert-meta dt{color:var(--muted)}
 .cert-meta dd{margin:0}
 .cert-verify{font-size:.9rem;color:var(--muted)}
+
+/* Certifications : cartes homogènes (espacements, alignements, hauteurs) */
+[data-page="certifications"] main section .grid { align-items: stretch; }
+[data-page="certifications"] main section .grid > .card { display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 28px; }
+[data-page="certifications"] .card > * { margin-top: 0; margin-bottom: 0; }
+[data-page="certifications"] .cert-card > img { display: block; width: auto; height: 40px; margin-bottom: 16px; }
+[data-page="certifications"] .cert-card:not(:has(> img))::before { content: ""; display: block; height: 56px; }
+[data-page="certifications"] .cert-card > .eyebrow { margin-bottom: 12px; }
+[data-page="certifications"] .card > .badge { display: inline-block; margin-bottom: 14px; }
+[data-page="certifications"] .card > h3 { margin-bottom: 14px; line-height: 1.3; overflow-wrap: anywhere; hyphens: auto; }
+[data-page="certifications"] .cert-card > .cert-meta { width: 100%; margin: 0 0 14px; row-gap: 6px; }
+[data-page="certifications"] .cert-card > p:not(.eyebrow):not(.cert-verify) { margin-bottom: 18px; }
+[data-page="certifications"] .cert-card > p:has(> .button) { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; margin-bottom: 0; padding-top: 4px; }
+[data-page="certifications"] .cert-card > p:has(> .button) .button { margin: 0; }
+[data-page="certifications"] .cert-card > .cert-verify { width: 100%; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+[data-page="certifications"] .cert-card:not(:has(> .cert-verify))::after { content: ""; display: block; width: 100%; height: var(--cert-verify-space, 56px); }
+[data-page="certifications"] .card:not(.cert-card) > p:last-child { margin-bottom: 0; }
+@media (max-width: 650px) {
+  [data-page="certifications"] main section .grid > .card { padding: 22px; }
+  [data-page="certifications"] .cert-card:not(:has(> img))::before,
+  [data-page="certifications"] .cert-card:not(:has(> .cert-verify))::after { display: none; }
+}
