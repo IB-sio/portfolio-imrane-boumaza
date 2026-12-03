@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-03T16:34:42.009817+00:00",
-  "last_success": "2026-12-03T16:34:42.009817+00:00",
+  "last_run": "2026-12-03T18:51:22.035225+00:00",
+  "last_success": "2026-12-03T18:51:22.035225+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -61,7 +61,7 @@
       "name": "The Hacker News",
       "url": "https://feeds.feedburner.com/TheHackersNews",
       "ok": true,
-      "matches": 1
+      "matches": 2
     }
   ],
   "items": [
@@ -102,6 +102,17 @@
       },
       "model": "gemini-flash-lite-latest",
       "analyzed_at": "2026-12-03T16:32:49.653088+00:00"
+    },
+    {
+      "id": "5aaea9ffd02216e8fb2c",
+      "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+      "date": "2026-12-03",
+      "source": "The Hacker News",
+      "category": "incident",
+      "kind": "feed",
+      "original_title": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password",
+      "excerpt": "A critical flaw in CODESYS Control, the runtime software used in programmable logic controllers (PLCs) from many manufacturers, allows an attacker to run code on a controller without a password and without user action. The one requirement is network access to the controller's online services, the interface used to program and manage it. Thirteen of",
+      "translations": {}
     },
     {
       "id": "b6dcf4536bc0a74ffe80",
