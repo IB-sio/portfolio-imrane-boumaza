@@ -340,6 +340,24 @@ const projets = [
             {
                 "src": "../assets/img/realisations/zabbix-alerte-disque.webp",
                 "alt": "Alerte disque détectée"
+            },
+            {
+                "src": "../assets/img/realisations/zabbix-agent-port-10050.webp",
+                "alt": "Agent Zabbix actif à l’écoute sur le port 10050"
+            },
+            {
+                "src": "../assets/img/realisations/zabbix-incident-http.webp",
+                "alt": "Incident HTTP détecté après l’arrêt d’Apache"
+            },
+            {
+                "src": "../assets/img/realisations/zabbix-incident-resolu.webp",
+                "alt": "Incident résolu après le redémarrage d’Apache"
+            }
+        ],
+        "docs": [
+            {
+                "href": "../assets/docs/realisations/zabbix-technova.pdf",
+                "label": "Ouvrir le compte rendu Zabbix (PDF)"
             }
         ]
     },
@@ -421,6 +439,78 @@ const projets = [
         "group": "Systèmes & services"
     },
     {
+        "id": "android-tv-adb",
+        "title": "Administration et optimisation d’un équipement Android TV via ADB",
+        "period": "Projet personnel · novembre 2026",
+        "categories": [
+            "Systèmes",
+            "Réseau",
+            "Maintenance"
+        ],
+        "summary": "Administrer à distance un décodeur Android 10 avec ADB et PowerShell : inventaire, sauvegarde, nettoyage réversible et réglages, sans modifier le firmware.",
+        "technologies": [
+            "ADB",
+            "PowerShell",
+            "Android 10",
+            "Windows",
+            "VLC",
+            "FLauncher"
+        ],
+        "context": "Projet personnel sur un décodeur Android TV KH3 de mon foyer (Android 10, 2 Go de RAM), administré à distance depuis un PC Windows du même réseau local.",
+        "objective": "Rendre l’équipement plus fluide et plus simple à utiliser sans modifier le firmware, en procédant comme sur un poste d’un parc : inventaire, sauvegarde, modifications réversibles et vérification.",
+        "architecture": [
+            "PC Windows : ADB (platform-tools) et scripts PowerShell.",
+            "Réseau local : ADB sur TCP 5555, port vérifié avec Test-NetConnection.",
+            "Décodeur KH3 : Android 10, architecture armeabi-v7a, écran 1280 × 720."
+        ],
+        "steps": [
+            "Connexion ADB à distance depuis Windows (adb connect), après un test du port 5555.",
+            "Inventaire : version d’Android, modèle, processeur, packages installés et désactivés, stockage (8,9 Go disponibles sur 12 Go) et mémoire.",
+            "Sauvegarde de l’état initial avant modification : applications, réglages globaux et mémoire exportés par un script PowerShell.",
+            "Désactivation réversible de 14 applications préinstallées inutiles (pm disable-user), avec un script qui contrôle chaque résultat et garde la liste des packages modifiés.",
+            "Animations système réduites à 0,25×.",
+            "Date et heure corrigées : fuseau Europe/Paris et synchronisation automatique réactivée.",
+            "Installation de VLC via ADB ; installation et test d’OpenIPTV avec des playlists M3U transférées depuis le PC.",
+            "FLauncher défini comme interface d’accueil, vérifié avec resolve-activity.",
+            "Test du DNS privé AdGuard (DNS over TLS).",
+            "Diagnostic de compatibilité des applications YouTube et Netflix."
+        ],
+        "difficulty": [
+            "La commande date -s était refusée, car le shell ADB n’a pas les droits root : j’ai réglé le fuseau Europe/Paris et réactivé la synchronisation automatique, puis comparé l’heure Android à celle du PC.",
+            "Avec le DNS privé, ping google.com échouait alors que ping 1.1.1.1 répondait : seule la résolution DNS posait problème. Après vérification et redémarrage, la résolution fonctionnait avec AdGuard.",
+            "La commande d’optimisation bg-dexopt-job renvoyait une erreur NullPointerException sur ce firmware : je ne l’ai pas forcée."
+        ],
+        "results": [
+            "14 applications désactivées, état disabled-user confirmé pour chacune.",
+            "Animations à 0,25× et FLauncher confirmés par les commandes de vérification.",
+            "Heure correcte et résolution DNS fonctionnelle avec AdGuard.",
+            "VLC installé ; playlists M3U lues partiellement ; YouTube fonctionne depuis Chrome.",
+            "525 Mo de mémoire libre mesurés après redémarrage, contre 81 à 139 Mo pendant les manipulations."
+        ],
+        "limits": [
+            "Le firmware d’origine est conservé : pas d’accès root ni de migration du système.",
+            "Les applications YouTube et Netflix pour Android TV présentent des limites de compatibilité sur cet équipement.",
+            "La lecture des playlists M3U n’est que partielle.",
+            "Seuls des flux publics ou autorisés ont été utilisés ; aucune donnée d’abonnement n’est publiée."
+        ],
+        "contribution": "Projet personnel réalisé seul : diagnostic, scripts PowerShell, réglages et vérifications.",
+        "skills": [
+            1,
+            2,
+            6
+        ],
+        "pdf": "",
+        "pdfExpected": "",
+        "docs": [
+            {
+                "href": "../assets/docs/realisations/android-tv-adb.pdf",
+                "label": "Ouvrir la fiche technique (PDF)"
+            }
+        ],
+        "docNote": "Les adresses IP, comptes et abonnements sont retirés de la fiche.",
+        "group": "Systèmes & services"
+    },
+    {
         "id": "infrastructure-domaine",
         "title": "Infrastructure Windows/Linux · TP01",
         "categories": [
@@ -462,7 +552,7 @@ const projets = [
             "Sécurité",
             "Systèmes"
         ],
-        "summary": "Une infrastructure segmentée avec deux pare-feu et une DMZ.",
+        "summary": "Deux pare-feu pfSense en cascade, une DMZ publiée par NAT et un LAN privé avec DNS BIND, sur Proxmox.",
         "technologies": [
             "pfSense",
             "Proxmox",
@@ -471,14 +561,23 @@ const projets = [
             "BIND",
             "Windows 11"
         ],
-        "context": "Projet noté d’ateliers professionnels, réalisé en binôme sur Proxmox : équipe Mangue.",
+        "context": "Projet noté d’ateliers professionnels, réalisé en binôme (équipe Mangue) du 24 septembre au 8 octobre 2026 sur Proxmox : cinq machines virtuelles réparties entre le réseau de la salle, une DMZ et un LAN.",
         "objective": "Séparer les réseaux et publier des services en contrôlant leurs communications.",
         "steps": [
-            "Deux pare-feu pfSense : un externe et un interne.",
-            "Serveur web public en DMZ ; serveur web interne et DNS BIND sur le LAN.",
-            "Poste développeur Windows 11, redirections NAT et règles de filtrage."
+            "Câblage virtuel Proxmox : deux cartes par pfSense, une par serveur, sur les réseaux Fmanguedmz et Fmanguelan.",
+            "Configuration des deux pfSense : adresses, DNS Resolver en mode forwarding et double NAT sortant (le LAN est traduit en 10.3.3.200, puis en 172.31.4.96).",
+            "Serveur public Debian 13 : Apache, OpenSSH et vsftpd en mode passif (ports 40000 à 40100) ; page et photo déposées par FTP depuis le poste développeur.",
+            "Serveur privé : site métier limité au LAN par Apache (Require ip) et DNS BIND faisant autorité pour mangue.local et mangue.lan, les autres requêtes étant transmises au pare-feu.",
+            "Publication HTTP du site public par redirection de port sur pfEXT, sans exposer SSH, FTP ni l’administration.",
+            "Filtrage final par source et par port sur les deux pare-feu, suppression de la règle Default allow LAN et blocage journalisé du reste.",
+            "Bonus : proxy Squid et filtre SquidGuard pour bloquer reddit.com."
         ],
-        "difficulty": "",
+        "difficulty": [
+            "La VM 2261 avait hérité de quatre interfaces mal affectées : j’ai gardé deux cartes par pfSense et une par serveur, en vérifiant les adresses MAC.",
+            "« No route to host » : le poste et le pfSense interne n’étaient pas sur les bons réseaux Proxmox. J’ai replacé la VM 2265 sur Fmanguelan et le WAN de pfINT sur Fmanguedmz.",
+            "Les adresses IP répondaient mais pas les noms : j’ai vérifié resolv.conf, le DNS amont et le forwarding.",
+            "FTP connecté sans listing : j’ai vérifié les ports passifs 40000 à 40100 et les droits du dossier web."
+        ],
         "skills": [
             1,
             4,
@@ -488,7 +587,34 @@ const projets = [
         "pdf": "ap-fruit.pdf",
         "pdfExpected": "assets/docs/realisations/ap-fruit.pdf",
         "group": "Réseaux & cybersécurité",
-        "documentNote": "Les fichiers de configuration présentés sont des exemples réécrits à partir de mes notes de TP. Le bonus SquidGuard n’est pas présenté comme validé."
+        "documentNote": "Les fichiers de configuration présentés sont des exemples réécrits à partir de mes notes de TP. Le bonus SquidGuard n’est pas présenté comme validé.",
+        "period": "BTS 2 · 2026-2027",
+        "architecture": [
+            "Réseau de la salle (172.31.0.0/21) → pfSense externe pfEXTmangue : WAN 172.31.4.96, DMZ 10.3.3.1/8.",
+            "DMZ 10.0.0.0/8 : serveur public swebmangue 10.3.3.100 (Apache, SSH, vsftpd).",
+            "pfSense interne pfINTmangue : WAN 10.3.3.200, LAN 192.168.3.1/24.",
+            "LAN 192.168.3.0/24 : serveur privé sprivemangue 192.168.3.100 (Apache, BIND) et poste développeur Windows 11 192.168.3.254."
+        ],
+        "results": [
+            "Depuis le poste Windows, mangue.local répond 10.3.3.100 et prive.mangue.lan répond 192.168.3.100.",
+            "Depuis le PC, Reddit est bloqué et Wikipédia fonctionne. L’import de la blacklist de Toulouse n’ayant pas été confirmé, le bonus n’est pas présenté comme validé."
+        ],
+        "mediaTitle": "Captures du TP",
+        "media": [
+            {
+                "src": "../assets/img/realisations/ap-fruit-console-pfext.webp",
+                "alt": "Console du pfSense externe : WAN 172.31.4.96/21 et LAN 10.3.3.1/8"
+            },
+            {
+                "src": "../assets/img/realisations/ap-fruit-tests-dns.webp",
+                "alt": "Poste Windows : tests DNS et configuration IP de pcmangue"
+            },
+            {
+                "src": "../assets/img/realisations/ap-fruit-site-prive.webp",
+                "alt": "Site privé affiché depuis le poste du LAN, avant la correction des accents"
+            }
+        ],
+        "pdfLabel": "Ouvrir la documentation technique (PDF)"
     },
     {
         "id": "pare-feu-pfsense",
@@ -1261,7 +1387,7 @@ const projets = [
     reducedMotion.addEventListener('change', () => {
         if (reducedMotion.matches && closing) { clearTimeout(closeTimer); dialog.close(); }
     });
-    const featuredIds = ['mycloud-ludik-serious', 'wazuh-siem', 'ha-active-directory', 'pare-feu-pfsense'];
+    const featuredIds = ['mycloud-ludik-serious', 'ha-active-directory', 'wazuh-siem', 'ap-fruit'];
     // Only match tools actually listed in a project's data. No substitute logos.
     const toolIcons = [
         [/^Windows Server/i,'windowsserver'], [/^Windows 11$|^Windows$/i,'windowsserver'],
@@ -1314,6 +1440,13 @@ const projets = [
                 line('M180 114V134H94V154M180 134H266V154')+
                 box(16,154,156,['LAN','Windows 11'])+box(188,154,156,['DMZ','Debian · Apache'])+
                 box(20,245,320,['VM Kali'])+`<text x="180" y="322" text-anchor="middle">Composant de test</text>`;
+        } else if(id==='ap-fruit') {
+            height=420;
+            content=box(20,10,320,['Réseau de la salle · 172.31.0.0/21'])+line('M180 52V70')+
+                box(20,70,320,['pfEXTmangue · pfSense externe','WAN 172.31.4.96 · NAT HTTP'])+line('M180 134V152')+
+                box(20,152,320,['DMZ 10.0.0.0/8','swebmangue · Apache · SSH · FTP'])+line('M180 216V234')+
+                box(20,234,320,['pfINTmangue · pfSense interne','WAN 10.3.3.200 · filtrage LAN'])+line('M180 298V316H94V334M180 316H266V334')+
+                box(16,334,156,['sprivemangue','Apache · BIND'])+box(188,334,156,['pcmangue','Windows 11']);
         } else if(id==='kali-metasploitable') {
             height=350;
             content=box(20,10,320,['Kali Linux'])+line('M180 52V85')+box(20,85,320,['Nmap','Ports · Services · OS'])+line('M180 149V182')+
@@ -1382,7 +1515,7 @@ const projets = [
         if (!project) return;
         opener = source || document.activeElement;
         const difficultyTitle = ['diagnostic-infrastructure', 'fedora', 'maintenance-pc'].includes(project.id) ? 'Problème rencontré et solution' : 'Difficultés et solutions';
-        detail.innerHTML = `${project.period?`<p class="eyebrow">${escapeHTML(project.period)}</p>`:''}<h2 id="project-title">${escapeHTML(project.title)}</h2><div class="badges">${project.technologies.map((tech) => `<span class="badge">${escapeHTML(tech)}</span>`).join('')}</div><h3>Contexte</h3><p>${escapeHTML(project.context)}</p><h3>Objectif</h3><p>${escapeHTML(project.objective)}</p>${project.architecture?.length?`<h3>Architecture</h3><ul>${project.architecture.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>`:''}<h3>Étapes et composants du projet</h3><ol>${project.steps.map((step) => `<li>${escapeHTML(step)}</li>`).join('')}</ol>${Array.isArray(project.difficulty) ? (project.difficulty.length ? `<h3>${escapeHTML(difficultyTitle)}</h3><ul>${project.difficulty.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>` : '') : (project.difficulty && !project.difficulty.startsWith('[À COMPLÉTER') && !project.difficulty.startsWith('Les difficultés rencontrées restent') ? `<h3>${escapeHTML(difficultyTitle)}</h3><p>${escapeHTML(project.difficulty)}</p>` : '')}${project.results?.length?`<h3>Tests et résultats</h3><ul>${project.results.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>`:''}${project.contribution && project.contribution !== project.objective && !project.contribution.startsWith('[À COMPLÉTER') ? `<h3>Ma contribution et les résultats</h3><p>${escapeHTML(project.contribution)}</p>` : ''}${project.improvements?.length?`<h3>Améliorations envisagées</h3><ul>${project.improvements.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>`:''}<h3>Compétences du Bloc 1</h3><ul>${project.skills.map((id) => `<li>${names[id]}</li>`).join('')}</ul><p class="notice">Retrouvez la correspondance complète avec le Bloc 1 sur la page Compétences.</p>`;
+        detail.innerHTML = `${project.period?`<p class="eyebrow">${escapeHTML(project.period)}</p>`:''}<h2 id="project-title">${escapeHTML(project.title)}</h2><div class="badges">${project.technologies.map((tech) => `<span class="badge">${escapeHTML(tech)}</span>`).join('')}</div><h3>Contexte</h3><p>${escapeHTML(project.context)}</p><h3>Objectif</h3><p>${escapeHTML(project.objective)}</p>${project.architecture?.length?`<h3>Architecture</h3><ul>${project.architecture.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>`:''}<h3>Étapes et composants du projet</h3><ol>${project.steps.map((step) => `<li>${escapeHTML(step)}</li>`).join('')}</ol>${Array.isArray(project.difficulty) ? (project.difficulty.length ? `<h3>${escapeHTML(difficultyTitle)}</h3><ul>${project.difficulty.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>` : '') : (project.difficulty && !project.difficulty.startsWith('[À COMPLÉTER') && !project.difficulty.startsWith('Les difficultés rencontrées restent') ? `<h3>${escapeHTML(difficultyTitle)}</h3><p>${escapeHTML(project.difficulty)}</p>` : '')}${project.results?.length?`<h3>Tests et résultats</h3><ul>${project.results.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>`:''}${project.contribution && project.contribution !== project.objective && !project.contribution.startsWith('[À COMPLÉTER') ? `<h3>Ma contribution et les résultats</h3><p>${escapeHTML(project.contribution)}</p>` : ''}${project.improvements?.length?`<h3>Améliorations envisagées</h3><ul>${project.improvements.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>`:''}${project.limits?.length?`<h3>Limites techniques</h3><ul>${project.limits.map(i=>`<li>${escapeHTML(i)}</li>`).join('')}</ul>`:''}<h3>Compétences du Bloc 1</h3><ul>${project.skills.map((id) => `<li>${names[id]}</li>`).join('')}</ul><p class="notice">Retrouvez la correspondance complète avec le Bloc 1 sur la page Compétences.</p>`;
         const diagram = architecture(project.id);
         if (diagram) detail.querySelector('.badges').insertAdjacentHTML('afterend', diagram);
         if(project.video){const figure=document.createElement('figure');figure.className='project-video';figure.innerHTML=`<video controls playsinline preload="metadata" poster="${escapeHTML(project.video.poster)}" aria-label="Démonstration du robot suiveur de ligne"><source src="${escapeHTML(project.video.src)}" type="video/mp4"></video><figcaption>Démonstration du robot suiveur de ligne</figcaption>`;detail.append(figure);}

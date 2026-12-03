@@ -12,7 +12,7 @@
  const toggle=document.createElement('button');toggle.type='button';toggle.className='motion-toggle';document.querySelector('main')?.append(toggle);
  const terminal=document.querySelector('.terminal-output'),replay=document.querySelector('.terminal-replay');
  let timer,entry=0,letter=0,line,input,form,intro,log;
- const commands=[],entries=[['whoami','Imrane Boumaza'],['cat parcours.txt','BTS SIO · SISR · Pau · 2027'],['ls outils/','Debian  Proxmox  pfSense  Active Directory'],['cat objectif.txt','Alternance 2027 : cybersécurité, sécurité cloud, systèmes et réseaux.']];
+ const commands=[],entries=[['whoami','Imrane Boumaza'],['cat parcours.txt','BTS SIO · SISR · Pau · 2027'],['ls outils/','Debian  Proxmox  pfSense  Active Directory'],['cat objectif.txt','Alternance septembre 2027 : infrastructures, réseaux, cybersécurité et cloud.']];
  let historyIndex=0,draft='';
  function paragraph(text,parent=log){const p=document.createElement('p');p.textContent=tr(text);parent.append(p);return p;}
  function finish(){if(input)input.disabled=false;replay&&(replay.textContent=tr('Rejouer'));}
@@ -34,7 +34,7 @@
    const command=raw.toLowerCase();
    switch(command){
     case 'help': paragraph('Commandes disponibles :');{const p=document.createElement('p');p.dataset.noI18n='';p.dir='ltr';p.textContent='help · whoami · projets · competences · cv · contact · veille · clear · history';log.append(p);}break;
-    case 'whoami':paragraph('Imrane Boumaza');paragraph('Alternance 2027 : cybersécurité, sécurité cloud, systèmes et réseaux.');break;
+    case 'whoami':paragraph('Imrane Boumaza');paragraph('Alternance septembre 2027 : infrastructures, réseaux, cybersécurité et cloud.');break;
     case 'projets':addLink('NetVision · Haute disponibilité AD','pages/realisations.html#ha-active-directory');addLink('pfSense · Sécurisation complète d’un réseau','pages/realisations.html#pare-feu-pfsense');addLink('Audit de sécurité · Laboratoire Kali','pages/realisations.html#kali-metasploitable');break;
     case 'competences':addLink('Voir mes compétences','pages/competences.html');break;
     case 'cv':{const language=['fr','en','ar','zh'].includes(root.lang)?root.lang:'fr';const link=addLink('Voir mon CV','assets/docs/cv/cv-imrane-boumaza-'+language+'.pdf?v=20261202-cv',true);link.click();break;}
