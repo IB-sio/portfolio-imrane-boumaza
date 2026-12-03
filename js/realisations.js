@@ -488,7 +488,7 @@ const projets = [
         "pdf": "ap-fruit.pdf",
         "pdfExpected": "assets/docs/realisations/ap-fruit.pdf",
         "group": "Réseaux & cybersécurité",
-        "documentNote": "La documentation distingue les observations du TP, les exemples reconstitués et les tests restant à valider."
+        "documentNote": "Les fichiers de configuration présentés sont des exemples réécrits à partir de mes notes de TP. Le bonus SquidGuard n’est pas présenté comme validé."
     },
     {
         "id": "pare-feu-pfsense",
@@ -876,6 +876,13 @@ const projets = [
         ],
         "pdf": "",
         "pdfExpected": "",
+        "docs": [
+            {
+                "href": "../assets/docs/realisations/alpy-procedure-dynfi.pdf",
+                "label": "Ouvrir la procédure d’installation DynFi (PDF)"
+            }
+        ],
+        "docNote": "Les mots de passe sont masqués dans la procédure publiée.",
         "group": "Réseaux & cybersécurité"
     },
     {
@@ -1384,7 +1391,7 @@ const projets = [
         if (project.pdf && /^[a-z0-9-]+\.pdf$/i.test(project.pdf)) {
             const link = document.createElement('a');
             link.className = 'button';
-            link.href = '../assets/docs/realisations/' + project.pdf + (project.id === 'ap-fruit' ? '?v=20261010-3' : '');
+            link.href = '../assets/docs/realisations/' + project.pdf + (project.id === 'ap-fruit' ? '?v=20261203-1' : '');
             link.target = '_blank'; link.rel = 'noopener noreferrer';
             link.textContent = project.pdfLabel || 'Ouvrir la documentation PDF';
             detail.append(link);
