@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-03T16:27:47.682380+00:00",
-  "last_success": "2026-12-03T16:27:47.682380+00:00",
+  "last_run": "2026-12-03T16:32:49.653088+00:00",
+  "last_success": "2026-12-03T16:32:49.653088+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -13,7 +13,7 @@
       "name": "CERT-FR / ANSSI · Avis",
       "url": "https://cert.cyber.gouv.fr/avis/feed/",
       "ok": true,
-      "matches": 1
+      "matches": 2
     },
     {
       "name": "CERT-FR / ANSSI",
@@ -65,6 +65,44 @@
     }
   ],
   "items": [
+    {
+      "id": "6d6a5ecf52801e65d370",
+      "url": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1660/",
+      "date": "2026-12-03",
+      "source": "CERT-FR / ANSSI",
+      "category": "vulnerability",
+      "kind": "ai",
+      "original_title": "Multiples vulnérabilités dans Synology Secure SignIn Service pour DSM (03 décembre 2026)",
+      "excerpt": "De multiples vulnérabilités ont été découvertes dans Synology Secure SignIn Service pour DSM. Certaines d'entre elles permettent à un attaquant de provoquer un déni de service à distance, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données.",
+      "translations": {
+        "fr": {
+          "title": "Vulnérabilités dans Synology Secure SignIn Service",
+          "summary": "Plusieurs failles de sécurité touchent le service Synology Secure SignIn pour DSM. Un attaquant distant peut exploiter ces failles pour provoquer un déni de service, ou porter atteinte à la confidentialité et à l'intégrité des données.",
+          "analysis": "Je retiens qu'un NAS ou un équipement de stockage réseau peut présenter des failles applicatives. Il faut appliquer les correctifs de sécurité fournis par l'éditeur.",
+          "device": "NAS"
+        },
+        "en": {
+          "title": "Vulnerabilities in Synology Secure SignIn Service",
+          "summary": "Multiple security flaws were found in Synology Secure SignIn Service for DSM. A remote attacker can exploit these vulnerabilities to cause a denial of service, and compromise data confidentiality and integrity.",
+          "analysis": "I note that network-attached storage devices can have software flaws. It is important to apply vendor security patches promptly.",
+          "device": "NAS"
+        },
+        "ar": {
+          "title": "ثغرات أمنية في خدمة Synology Secure SignIn",
+          "summary": "تم اكتشاف ثغرات أمنية متعددة في خدمة Synology Secure SignIn لنظام DSM. يمكن لمهاجم عن بعد استغلالها لتسبب في رفض الخدمة وانتهاك سرية وسلامة البيانات.",
+          "analysis": "ألاحظ أن وحدات التخزين المرتبطة بشبكة قد تحتوي على ثغرات. يجب تطبيق التحديثات الأمنية المقدمة من الشركة المصنعة.",
+          "device": "NAS"
+        },
+        "zh": {
+          "title": "Synology Secure SignIn 服务存在多个漏洞",
+          "summary": "Synology Secure SignIn 服务被发现存在多个安全漏洞。远程攻击者可利用这些漏洞导致拒绝服务，并破坏数据的机密性与完整性。",
+          "analysis": "我注意到网络附加存储设备可能存在软件漏洞。应当及时应用厂商提供的安全补丁。",
+          "device": "NAS"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-03T16:32:49.653088+00:00"
+    },
     {
       "id": "b6dcf4536bc0a74ffe80",
       "url": "https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html",
