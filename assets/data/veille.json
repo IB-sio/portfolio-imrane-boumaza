@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-02T12:15:00.921422+00:00",
-  "last_success": "2026-12-02T12:15:00.921422+00:00",
+  "last_run": "2026-12-03T07:49:34.923529+00:00",
+  "last_success": "2026-12-03T07:49:34.923529+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -31,7 +31,7 @@
       "name": "CISA",
       "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
       "ok": true,
-      "matches": 6
+      "matches": 5
     },
     {
       "name": "NCSC (Royaume-Uni)",
