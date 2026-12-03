@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-03T13:42:19.465214+00:00",
-  "last_success": "2026-12-03T13:42:19.465214+00:00",
+  "last_run": "2026-12-03T14:33:23.478903+00:00",
+  "last_success": "2026-12-03T14:33:23.478903+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -42,7 +42,7 @@
     {
       "name": "U.S. Department of Justice",
       "url": "https://www.justice.gov/feeds/justice-news.xml?type%5Bpress_release%5D=press_release",
-      "ok": true,
+      "ok": false,
       "matches": 0
     },
     {
@@ -147,10 +147,37 @@
       "date": "2026-11-25",
       "source": "BleepingComputer",
       "category": "vulnerability",
-      "kind": "feed",
+      "kind": "ai",
       "original_title": "CISA warns of critical unpatched flaw in Danfoss refrigeration controllers",
       "excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) is warning about a critical vulnerability in Danfoss AK-SM 8xxA Series controllers used by food retailers to manage commercial refrigeration, HVAC, and lighting systems. [...]",
-      "translations": {}
+      "translations": {
+        "fr": {
+          "title": "CISA alerte sur une faille critique dans les contrôleurs de réfrigération Danfoss",
+          "summary": "La CISA prévient qu'une vulnérabilité critique touche les contrôleurs Danfoss AK-SM 8xxA Series utilisés dans la grande distribution pour gérer le froid, la climatisation et l'éclairage.",
+          "analysis": "Je retiens qu'un équipement industriel de gestion de bâtiment présente un risque critique. Il faut vérifier s'il est accessible depuis Internet.",
+          "device": "Industrial controllers"
+        },
+        "en": {
+          "title": "CISA warns of critical unpatched flaw in Danfoss refrigeration controllers",
+          "summary": "CISA warns about a critical vulnerability in Danfoss AK-SM 8xxA Series controllers used by food retailers for commercial refrigeration, HVAC, and lighting systems.",
+          "analysis": "I note that a critical flaw affects these building management controllers. We should verify if they are exposed to the public internet.",
+          "device": "Industrial controllers"
+        },
+        "ar": {
+          "title": "وكالة CISA تحذر من ثغرة خطيرة في وحدة تحكم التبريد Danfoss",
+          "summary": "تحذر وكالة CISA من ثغرة أمنية حرجة في وحدات التحكم Danfoss AK-SM 8xxA المستخدمة في قطاع التجزئة لإدارة التبريد وأنظمة التكييف والإضاءة.",
+          "analysis": "ألاحظ وجود ثغرة حرجة في وحدات التحكم الصناعية هذه. يجب التحقق مما إذا كانت مكشوفة عبر الإنترنت العام.",
+          "device": "Industrial controllers"
+        },
+        "zh": {
+          "title": "CISA警告丹佛斯制冷控制器存在未修复的严重漏洞",
+          "summary": "美国网络安全和基础设施安全局警告称，零售商用于管理商业制冷、暖通空调和照明系统的丹佛斯AK-SM 8xxA系列控制器存在严重漏洞。",
+          "analysis": "我注意到这类工业楼宇控制设备存在严重风险。我们需要检查它们是否暴露在公共互联网上。",
+          "device": "Industrial controllers"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-03T14:33:23.478903+00:00"
     },
     {
       "id": "8dee64bf666c5ac0461a",
