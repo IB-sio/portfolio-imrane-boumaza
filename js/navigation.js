@@ -4,7 +4,7 @@
     /* ===== COORDONNÉES COMMUNES À MODIFIER ICI ===== */
     const contacts = {
         email: 'imranebmz.pro@gmail.com',
-        linkedin: '', // [À COMPLÉTER : URL LinkedIn]
+        linkedin: 'https://www.linkedin.com/in/imrane-boumaza/',
         github: 'https://github.com/IB-sio',
         cv: '' // [À COMPLÉTER : URL externe publique du CV]
     };
