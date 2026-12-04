@@ -1,4 +1,42 @@
-# Portfolio d’Imrane Boumaza
+# Imrane Boumaza — Systèmes, réseaux & infrastructures
+
+Étudiant en deuxième année de **BTS SIO, option SISR** à Pau (2025–2027). Je m'intéresse à l'administration des systèmes Linux et Windows, à la virtualisation, à l'automatisation et à la sécurité des infrastructures.
+
+**Objectif : alternance à partir de septembre 2027**, en cycle ingénieur (36 mois) ou en licence informatique (12 mois), selon mes admissions.
+
+[Portfolio](https://www.imraneboumaza.com/) · [Réalisations techniques](https://www.imraneboumaza.com/pages/realisations.html) · [LinkedIn](https://www.linkedin.com/in/imrane-boumaza-7043633a7/)
+
+## Projets sélectionnés
+
+Les projets ci-dessous sont des réalisations pédagogiques et des travaux pratiques, et non des infrastructures de production.
+
+| Projet | Technologies | Résultat documenté |
+| --- | --- | --- |
+| **MyCloud** — Infrastructure multisite | Proxmox, Stormshield, OPNsense, Debian, Active Directory, Zabbix | Maquette de 13 VM en binôme, segmentation, services, sauvegardes croisées et tests de restauration. |
+| **NetVision** — Continuité des services AD | Windows Server 2025, DNS, DHCP, DFS, GPO | Deux contrôleurs de domaine et vérification de la continuité par arrêt d'un contrôleur. |
+| **Ansible** — Déploiement automatisé | Debian 13, Ansible, Jinja2, NGINX, BIND9 | Deux serveurs web et deux serveurs DNS, validations de configuration et idempotence vérifiée. |
+| **Zabbix** — Supervision | Zabbix 7.0, Debian, Apache | Suivi des ressources et de la disponibilité ; détection et résolution d'un incident HTTP simulé. |
+| **Wazuh** — SIEM/XDR | Wazuh, Windows, Debian, CIS, MITRE ATT&CK | Agents, analyse des événements, évaluation des configurations et réponse active en laboratoire isolé. |
+| **InfraTech** — Conteneurs | Docker, NGINX, Debian 13 | Publication d'un site conteneurisé et construction d'une image personnalisée lors d'un TP. |
+
+[Lire la synthèse technique des laboratoires](docs/infrastructure-labs.md) · [Voir les fiches et les preuves disponibles dans le portfolio](https://www.imraneboumaza.com/pages/realisations.html)
+
+## Domaines pratiqués
+
+- **Systèmes :** Debian, Windows Server, Active Directory, DNS, DHCP, GPO, DFS, Apache, NGINX.
+- **Réseaux :** Cisco, VLAN, routage, NAT, DMZ, pfSense, OPNsense, Stormshield.
+- **Virtualisation et services :** Proxmox, VirtualBox, Nextcloud, MariaDB.
+- **Automatisation et supervision :** Ansible, Jinja2, scripts, Zabbix, Docker (TP).
+- **Sécurité :** durcissement, analyse des journaux, Wazuh (TP), sauvegardes et restauration.
+
+Axes d'apprentissage : Terraform, cloud public, automatisation réseau et Kubernetes. Ces technologies ne sont pas présentées comme des projets déjà réalisés.
+
+## À propos du dépôt
+
+Ce dépôt contient le code source de mon portfolio, publié via GitHub Pages et disponible en français, anglais, arabe et chinois. Il sert de point d'entrée vers mon parcours et mes réalisations, sans publier de secrets ni de configurations sensibles supplémentaires.
+
+<details>
+<summary>Notes historiques de maintenance — octobre 2026</summary>
 
 ## Version du 8 octobre 2026
 
@@ -33,3 +71,5 @@ La date de dernière mise à jour et « environ 14 mois » sont calculées pour 
 Conserver le dossier `assets` et tous les fichiers existants. Remplacer les fichiers modifiés et ajouter `pages/merci.html`. Sur GitHub Pages, envoyer le contenu du dossier `portfolio-imrane-boumaza` à la racine du dépôt existant, puis attendre la fin du déploiement. Ne pas changer le domaine personnalisé déjà configuré.
 
 Après publication, contrôler les deux pages dans les quatre langues et faire le test de réception FormSubmit décrit ci-dessus.
+
+</details>
