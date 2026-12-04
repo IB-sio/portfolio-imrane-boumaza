@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-04T10:31:40.151900+00:00",
-  "last_success": "2026-12-04T10:31:40.151900+00:00",
+  "last_run": "2026-12-04T15:03:42.343486+00:00",
+  "last_success": "2026-12-04T15:03:42.343486+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -19,7 +19,7 @@
       "name": "CERT-FR / ANSSI",
       "url": "https://cert.cyber.gouv.fr/feed/",
       "ok": true,
-      "matches": 2
+      "matches": 3
     },
     {
       "name": "CISA · Équipements industriels",
@@ -65,6 +65,44 @@
     }
   ],
   "items": [
+    {
+      "id": "94cca4ab5607a5bf75dc",
+      "url": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1673/",
+      "date": "2026-12-04",
+      "source": "CERT-FR / ANSSI",
+      "category": "vulnerability",
+      "kind": "ai",
+      "original_title": "Multiples vulnérabilités dans Synology DSM (04 décembre 2026)",
+      "excerpt": "De multiples vulnérabilités ont été découvertes dans Synology DSM. Certaines d'entre elles permettent à un attaquant de provoquer un déni de service à distance, une atteinte à la confidentialité des données et une atteinte à l'intégrité des données.",
+      "translations": {
+        "fr": {
+          "title": "Multiples vulnérabilités dans Synology DSM",
+          "summary": "Plusieurs failles ont été trouvées dans Synology DSM. Elles permettent à un attaquant distant de provoquer un déni de service, ainsi que des atteintes à la confidentialité et à l'intégrité des données.",
+          "analysis": "Je retiens qu'il faut surveiller et mettre à jour les boîtiers NAS pour éviter les attaques sur les données. Je dois vérifier les bulletins de sécurité de l'éditeur.",
+          "device": "NAS"
+        },
+        "en": {
+          "title": "Multiple vulnerabilities in Synology DSM",
+          "summary": "Multiple flaws were found in Synology DSM. These issues allow a remote attacker to cause a denial of service and compromise data confidentiality and integrity.",
+          "analysis": "I note that network-attached storage units need monitoring and updates to prevent data attacks. I should check the vendor security advisories.",
+          "device": "NAS"
+        },
+        "ar": {
+          "title": "ثغرات متعددة في نظام Synology DSM",
+          "summary": "تم اكتشاف ثغرات متعددة في نظام Synology DSM. تتيح هذه الثغرات لمهاجم عن بعد التسبب في رفض الخدمة والمساس بسرية وسلامة البيانات.",
+          "analysis": "أستنتج أنه يجب مراقبة وتحديث خوادم التخزين الشبكي لتجنب هجمات البيانات. يجب التحقق من نشرات الأمان الخاصة بالشركة.",
+          "device": "NAS"
+        },
+        "zh": {
+          "title": "Synology DSM 存在多个漏洞",
+          "summary": "Synology DSM 被发现存在多个漏洞。这些漏洞允许远程攻击者造成拒绝服务，并破坏数据的机密性与完整性。",
+          "analysis": "我注意到必须监控和更新网络附加存储设备以防范数据攻击。我应该查看厂商的安全公告。",
+          "device": "NAS"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-04T15:03:42.343486+00:00"
+    },
     {
       "id": "6d6a5ecf52801e65d370",
       "url": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1660/",
