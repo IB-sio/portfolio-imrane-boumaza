@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-04T20:31:06.082513+00:00",
-  "last_success": "2026-12-04T20:31:06.082513+00:00",
+  "last_run": "2026-12-05T15:47:05.961312+00:00",
+  "last_success": "2026-12-05T15:47:05.961312+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -42,7 +42,7 @@
     {
       "name": "U.S. Department of Justice",
       "url": "https://www.justice.gov/feeds/justice-news.xml?type%5Bpress_release%5D=press_release",
-      "ok": false,
+      "ok": true,
       "matches": 0
     },
     {
@@ -55,7 +55,7 @@
       "name": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/feed/",
       "ok": true,
-      "matches": 0
+      "matches": 1
     },
     {
       "name": "The Hacker News",
@@ -65,6 +65,44 @@
     }
   ],
   "items": [
+    {
+      "id": "2f1e07f4ee29d656fb08",
+      "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+      "date": "2026-12-05",
+      "source": "BleepingComputer",
+      "category": "news",
+      "kind": "ai",
+      "original_title": "GL.iNet admits using reverse shells on routers during breach response",
+      "excerpt": "GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious. [...]",
+      "translations": {
+        "fr": {
+          "title": "GL.iNet admet l'usage de reverse shells sur ses routeurs",
+          "summary": "GL.iNet a confirmé avoir ouvert des connexions de type reverse shell vers les routeurs de ses clients lors d'un incident de sécurité en novembre. L'entreprise a utilisé pour cela une adresse IP qui avait été signalée comme suspecte.",
+          "analysis": "Je retiens qu'une intervention technique du fabricant peut parfois ressembler à une compromission. Il faut vérifier la source des connexions distantes sur les équipements.",
+          "device": "home routers"
+        },
+        "en": {
+          "title": "GL.iNet admits using reverse shells on routers during breach",
+          "summary": "GL.iNet confirmed it opened reverse-shell connections to customer routers during a November security incident. The firm used an IP address that security researchers had previously flagged as suspicious.",
+          "analysis": "I note that vendor support actions can mimic malicious activity. It highlights the need to verify remote connections on network equipment.",
+          "device": "home routers"
+        },
+        "ar": {
+          "title": "شركة GL.iNet تعترف باستخدام الاتصالات العكسية على أجهزة التوجيه",
+          "summary": "أكدت شركة GL.iNet أنها أنشأت اتصالات عكسية نحو أجهزة توجيه العملاء أثناء التعامل مع خرق أمني في نوفمبر، واستخدمت عنوان IP اعتبره الباحثون مريبًا.",
+          "analysis": "ألاحظ أن تدخل الصيانة قد يشبه الهجمات. يجب التحقق من الاتصالات البعيدة على معدات الشبكة.",
+          "device": "home routers"
+        },
+        "zh": {
+          "title": "GL.iNet 承认在路由器上使用反向 shell",
+          "summary": "GL.iNet 确认在处理 11 月的安全事件时，向客户路由器发起了反向 shell 连接。该公司使用了一个曾被安全研究人员标记为可疑的 IP 地址。",
+          "analysis": "我注意到厂商的维护操作可能与攻击行为相似。我们需要核实网络设备上的远程连接。",
+          "device": "home routers"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-05T15:47:05.961312+00:00"
+    },
     {
       "id": "94cca4ab5607a5bf75dc",
       "url": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1673/",
