@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-07T19:55:44.118855+00:00",
-  "last_success": "2026-12-07T19:55:44.118855+00:00",
+  "last_run": "2026-12-08T18:47:18.138092+00:00",
+  "last_success": "2026-12-08T18:47:18.138092+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -31,7 +31,7 @@
       "name": "CISA",
       "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
       "ok": true,
-      "matches": 5
+      "matches": 2
     },
     {
       "name": "NCSC (Royaume-Uni)",
@@ -55,7 +55,7 @@
       "name": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/feed/",
       "ok": true,
-      "matches": 1
+      "matches": 0
     },
     {
       "name": "The Hacker News",
