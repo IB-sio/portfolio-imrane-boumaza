@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-08T18:47:18.138092+00:00",
-  "last_success": "2026-12-08T18:47:18.138092+00:00",
+  "last_run": "2026-12-09T21:22:35.172885+00:00",
+  "last_success": "2026-12-09T21:22:35.172885+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -13,13 +13,13 @@
       "name": "CERT-FR / ANSSI · Avis",
       "url": "https://cert.cyber.gouv.fr/avis/feed/",
       "ok": true,
-      "matches": 2
+      "matches": 1
     },
     {
       "name": "CERT-FR / ANSSI",
       "url": "https://cert.cyber.gouv.fr/feed/",
       "ok": true,
-      "matches": 2
+      "matches": 0
     },
     {
       "name": "CISA · Équipements industriels",
@@ -61,10 +61,21 @@
       "name": "The Hacker News",
       "url": "https://feeds.feedburner.com/TheHackersNews",
       "ok": true,
-      "matches": 1
+      "matches": 2
     }
   ],
   "items": [
+    {
+      "id": "6796bc275394c3357d79",
+      "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html",
+      "date": "2026-12-09",
+      "source": "The Hacker News",
+      "category": "news",
+      "kind": "feed",
+      "original_title": "New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwell PLCs",
+      "excerpt": "Cybersecurity researchers have disclosed details of the tenth Industrial Control Systems (ICS)-focused malware that has been used to target internet-exposed Rockwell Automation programmable logic controllers (PLCs) at water, wastewater, oil and gas, and manufacturing sites at scale. The malware has been codenamed TURNTAG by Dragos, which attributed",
+      "translations": {}
+    },
     {
       "id": "2f1e07f4ee29d656fb08",
       "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
