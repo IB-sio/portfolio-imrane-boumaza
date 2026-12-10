@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-09T21:22:35.172885+00:00",
-  "last_success": "2026-12-09T21:22:35.172885+00:00",
+  "last_run": "2026-12-10T23:06:43.592083+00:00",
+  "last_success": "2026-12-10T23:06:43.592083+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -13,7 +13,7 @@
       "name": "CERT-FR / ANSSI · Avis",
       "url": "https://cert.cyber.gouv.fr/avis/feed/",
       "ok": true,
-      "matches": 1
+      "matches": 0
     },
     {
       "name": "CERT-FR / ANSSI",
@@ -25,7 +25,7 @@
       "name": "CISA · Équipements industriels",
       "url": "https://www.cisa.gov/cybersecurity-advisories/ics-advisories.xml",
       "ok": true,
-      "matches": 4
+      "matches": 3
     },
     {
       "name": "CISA",
@@ -55,16 +55,54 @@
       "name": "BleepingComputer",
       "url": "https://www.bleepingcomputer.com/feed/",
       "ok": true,
-      "matches": 0
+      "matches": 1
     },
     {
       "name": "The Hacker News",
       "url": "https://feeds.feedburner.com/TheHackersNews",
       "ok": true,
-      "matches": 2
+      "matches": 1
     }
   ],
   "items": [
+    {
+      "id": "34d4aebbbdc025dc2e5c",
+      "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
+      "date": "2026-12-10",
+      "source": "BleepingComputer",
+      "category": "incident",
+      "kind": "ai",
+      "original_title": "New TurnTag ICS malware changed settings in attacks on water utilities",
+      "excerpt": "A new industrial control systems (ICS) malware called TurnTag has been used in attacks targeting the U.S. water sector, where it manipulates values in Rockwell Automation CompactLogix and ControlLogix controllers. [...]",
+      "translations": {
+        "fr": {
+          "title": "Un nouveau malware ICS nommé TurnTag cible les services d'eau",
+          "summary": "Un nouveau logiciel malveillant pour les systèmes industriels, TurnTag, a été utilisé contre des services d'eau américains. Il modifie des valeurs dans les automates Rockwell Automation CompactLogix et ControlLogix.",
+          "analysis": "Je retiens que les infrastructures critiques et les automates industriels sont des cibles directes. Il faut vérifier la sécurité et l'accès à ces équipements connectés.",
+          "device": "industriales controllers"
+        },
+        "en": {
+          "title": "New TurnTag ICS malware changed settings in attacks on water utilities",
+          "summary": "A new industrial control systems malware called TurnTag targeted U.S. water utilities by manipulating values in Rockwell Automation CompactLogix and ControlLogix controllers.",
+          "analysis": "I note that industrial controllers and critical infrastructure are targeted. It is essential to verify access controls and security on these connected devices.",
+          "device": "industriales controllers"
+        },
+        "ar": {
+          "title": "برمجية خبيثة جديدة تستهدف قطاع المياه",
+          "summary": "استهدفت برمجية خبيثة جديدة لأنظمة التحكم الصناعي تسمى TurnTag مرافق المياه في الولايات المتحدة من خلال التلاعب بالقيم في وحدات التحكم.",
+          "analysis": "ألاحظ أن البنية التحتية الحرجة ووحدات التحكم الصناعية مستهدفة. يجب التحقق من أمان الوصول إلى هذه الأجهزة المتصلة.",
+          "device": "industriales controllers"
+        },
+        "zh": {
+          "title": "新型工业控制系统恶意软件 TurnTag 袭击水务设施",
+          "summary": "一款名为 TurnTag 的新型工业控制系统恶意软件袭击了美国水务部门，通过篡改罗克韦尔自动化控制器的数值来发动攻击。",
+          "analysis": "我注意到工业控制器和关键基础设施成为攻击目标。必须检查这些联网设备的访问控制和安全性。",
+          "device": "industriales controllers"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-10T23:06:43.592083+00:00"
+    },
     {
       "id": "6796bc275394c3357d79",
       "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html",
