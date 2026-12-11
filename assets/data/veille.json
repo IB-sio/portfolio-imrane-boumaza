@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-10T23:06:43.592083+00:00",
-  "last_success": "2026-12-10T23:06:43.592083+00:00",
+  "last_run": "2026-12-11T23:43:59.496888+00:00",
+  "last_success": "2026-12-11T23:43:59.496888+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -31,7 +31,7 @@
       "name": "CISA",
       "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
       "ok": true,
-      "matches": 2
+      "matches": 1
     },
     {
       "name": "NCSC (Royaume-Uni)",
@@ -109,10 +109,37 @@
       "date": "2026-12-09",
       "source": "The Hacker News",
       "category": "news",
-      "kind": "feed",
+      "kind": "ai",
       "original_title": "New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwell PLCs",
       "excerpt": "Cybersecurity researchers have disclosed details of the tenth Industrial Control Systems (ICS)-focused malware that has been used to target internet-exposed Rockwell Automation programmable logic controllers (PLCs) at water, wastewater, oil and gas, and manufacturing sites at scale. The malware has been codenamed TURNTAG by Dragos, which attributed",
-      "translations": {}
+      "translations": {
+        "fr": {
+          "title": "Un nouveau malware, TURNTAG, cible les automates Rockwell exposés",
+          "summary": "Des chercheurs ont révélé un dixième malware industriel visant les automates programmables de Rockwell Automation connectés à Internet dans des secteurs clés comme l'eau et l'énergie.",
+          "analysis": "Je retiens qu'il ne faut jamais exposer directement les automates industriels sur Internet pour éviter ce type de piratage.",
+          "device": "Industrial Control Systems"
+        },
+        "en": {
+          "title": "New TURNTAG Malware Alters Settings on Exposed Rockwell PLCs",
+          "summary": "Researchers have disclosed a new industrial malware targeting internet-connected Rockwell Automation programmable logic controllers in critical sectors at scale.",
+          "analysis": "I note that exposing industrial controllers directly to the public internet creates major security risks.",
+          "device": "Industrial Control Systems"
+        },
+        "ar": {
+          "title": "برمجية خبيثة جديدة تستهدف وحدات التحكم الصناعية لشركة Rockwell",
+          "summary": "كشف الباحثون عن برمجية خبيثة جديدة تستهدف وحدات التحكم القابلة للبرمجة المتصلة بالإنترنت في قطاعات حيوية.",
+          "analysis": "أستنتج أنه يجب عدم ربط الأنظمة الصناعية بالإنترنت مباشرة لتفادي الاختراقات.",
+          "device": "Industrial Control Systems"
+        },
+        "zh": {
+          "title": "新型 TURNTAG 恶意软件攻击暴露的罗克韦尔 PLC",
+          "summary": "研究人员披露了一种新的工控恶意软件，大规模针对水务、石油和制造等关键行业的互联网暴露可编程逻辑控制器。",
+          "analysis": "我注意到绝不能将工业控制器直接暴露在互联网上，以防范此类恶意攻击。",
+          "device": "Industrial Control Systems"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-11T23:43:59.496888+00:00"
     },
     {
       "id": "2f1e07f4ee29d656fb08",
