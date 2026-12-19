@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-18T13:00:15.369037+00:00",
-  "last_success": "2026-12-18T13:00:15.369037+00:00",
+  "last_run": "2026-12-19T12:30:57.305169+00:00",
+  "last_success": "2026-12-19T12:30:57.305169+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -43,7 +43,7 @@
       "name": "U.S. Department of Justice",
       "url": "https://www.justice.gov/feeds/justice-news.xml?type%5Bpress_release%5D=press_release",
       "ok": true,
-      "matches": 1
+      "matches": 0
     },
     {
       "name": "Cloudflare",
@@ -65,17 +65,6 @@
     }
   ],
   "items": [
-    {
-      "id": "cebb4ba7a7892dd800e1",
-      "url": "https://www.justice.gov/usao-cdca/pr/south-la-man-arrested-federal-indictment-charging-assault-ice-officer-and-theft",
-      "date": "2026-12-17",
-      "source": "U.S. Department of Justice",
-      "category": "news",
-      "kind": "feed",
-      "original_title": "South L.A. Man Arrested on Federal Indictment Charging Assault on ICE Officer and Theft of Government Property",
-      "excerpt": "A South Los Angeles man was arrested today on a two-count federal grand jury indictment charging him with assaulting and injuring an Immigration and Customs Enforcement (ICE) officer by kicking him in the face and with stealing a government-issued body-worn camera.",
-      "translations": {}
-    },
     {
       "id": "34d4aebbbdc025dc2e5c",
       "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
