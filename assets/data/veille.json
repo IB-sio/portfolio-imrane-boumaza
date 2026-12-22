@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-21T15:47:04.822312+00:00",
-  "last_success": "2026-12-21T15:47:04.822312+00:00",
+  "last_run": "2026-12-22T14:21:10.014805+00:00",
+  "last_success": "2026-12-22T14:21:10.014805+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -61,10 +61,48 @@
       "name": "The Hacker News",
       "url": "https://feeds.feedburner.com/TheHackersNews",
       "ok": true,
-      "matches": 0
+      "matches": 1
     }
   ],
   "items": [
+    {
+      "id": "5afb29413c9a6b4e79ee",
+      "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+      "date": "2026-12-22",
+      "source": "The Hacker News",
+      "category": "incident",
+      "kind": "ai",
+      "original_title": "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+      "excerpt": "OpenWrt released version 25.12.7 this week to fix a critical flaw that lets anyone able to reach a router's web interface run commands as root without logging in, the project said. The flaw is in uhttpd, the web server enabled by default alongside LuCI, the browser interface for managing OpenWrt routers. The default firewall blocks access to the we",
+      "translations": {
+        "fr": {
+          "title": "OpenWrt corrige une faille critique de 13 ans sur ses routeurs",
+          "summary": "OpenWrt a publié la version 25.12.7 pour corriger une vulnérabilité critique dans le serveur web uhttpd. Un attaquant pouvait exécuter des commandes en root sans authentification si l'interface web était accessible.",
+          "analysis": "Je retiens qu'il faut vérifier l'accès à l'interface d'administration des routeurs pour éviter qu'elle ne soit exposée sur Internet.",
+          "device": "home routers"
+        },
+        "en": {
+          "title": "OpenWrt Patches 13-Year-Old Router Web Interface Flaw",
+          "summary": "OpenWrt released version 25.12.7 to fix a critical flaw in the uhttpd web server. The bug allowed attackers to run commands as root without authentication if the router's web interface was reachable.",
+          "analysis": "I note the importance of checking that router administration interfaces are not directly exposed to the internet.",
+          "device": "home routers"
+        },
+        "ar": {
+          "title": "OpenWrt تصحح ثغرة قديمة في واجهة الويب للموجهات",
+          "summary": "أصدرت OpenWrt الإصدار 25.12.7 لإصلاح ثغرة حرجة في خادم الويب uhttpd. سمحت الثغرة للمهاجمين بتنفيذ أوامر بصلاحيات الجذر دون تسجيل دخول إذا كانت واجهة الويب متاحة.",
+          "analysis": "أستنتج أنه يجب التأكد من عدم إتاحة واجهات إبدارة الموجّهات على شبكة الإنترنت مباشرة.",
+          "device": "home routers"
+        },
+        "zh": {
+          "title": "OpenWrt 修复存在13年的路由器Web界面漏洞",
+          "summary": "OpenWrt 发布了 25.12.7 版本，以修复 uhttpd Web 服务器中的严重漏洞。如果路由器的 Web 界面可访问，攻击者无需登录即可执行 root 命令。",
+          "analysis": "我注意到必须检查路由器的管理界面，避免其直接暴露在公网上面。",
+          "device": "home routers"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-22T14:21:10.014805+00:00"
+    },
     {
       "id": "34d4aebbbdc025dc2e5c",
       "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
