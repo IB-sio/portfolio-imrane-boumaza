@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-28T16:57:05.660810+00:00",
-  "last_success": "2026-12-28T16:57:05.660810+00:00",
+  "last_run": "2026-12-29T15:13:51.550795+00:00",
+  "last_success": "2026-12-29T15:13:51.550795+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -30,8 +30,8 @@
     {
       "name": "CISA",
       "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
-      "ok": false,
-      "matches": 0
+      "ok": true,
+      "matches": 6
     },
     {
       "name": "NCSC (Royaume-Uni)",
@@ -61,10 +61,21 @@
       "name": "The Hacker News",
       "url": "https://feeds.feedburner.com/TheHackersNews",
       "ok": true,
-      "matches": 2
+      "matches": 1
     }
   ],
   "items": [
+    {
+      "id": "08ed2dd594a42345258a",
+      "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
+      "date": "2026-12-24",
+      "source": "The Hacker News",
+      "category": "incident",
+      "kind": "feed",
+      "original_title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
+      "excerpt": "A few government websites in Australia are getting Christmas off. Some even have a date and time to be back at work. The people suspected of hijacking a newsroom's confidential tip line seem to have kept regular office hours, too. For several weeks, researchers were able to get a pretty good idea of which time zone they worked in just by keeping tr",
+      "translations": {}
+    },
     {
       "id": "5afb29413c9a6b4e79ee",
       "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
@@ -102,6 +113,115 @@
       },
       "model": "gemini-flash-lite-latest",
       "analyzed_at": "2026-12-22T14:21:10.014805+00:00"
+    },
+    {
+      "id": "e41b7aeb875617fc233b",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+      "date": "2026-12-17",
+      "source": "CISA",
+      "category": "vulnerability",
+      "kind": "feed",
+      "original_title": "Netis Systems MW5360",
+      "excerpt": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems. The following versions of Netis Systems MW5360 are affected: MW5360 Router <=V1.0.1.7563 (CVE-2026-144285) CVSS Vendor Equipment v3 10 Netis Sy",
+      "translations": {}
+    },
+    {
+      "id": "c308a03cc405f4b4df22",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+      "date": "2026-12-17",
+      "source": "CISA",
+      "category": "vulnerability",
+      "kind": "ai",
+      "original_title": "Tozed Kangwei ZLT X300 5G CPE Router",
+      "excerpt": "View CSAF Summary Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution. The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected: ZLT X300 / X300A 5G CPE Router <=V7.0.0.0 (CVE-2026-147761) CVSS Vendor Equipment v3 8.8 Tozed Kangwei ZLT X300 / X30",
+      "translations": {
+        "fr": {
+          "title": "Vulnérabilité de routeur 5G Tozed Kangwei ZLT X300",
+          "summary": "Une faille affecte le routeur 5G Tozed Kangwei ZLT X300 et X300A dans les versions V7.0.0.0 et antérieures. Elle permet à un attaquant d'injecter des commandes arbitraires et d'exécuter du code à distance.",
+          "analysis": "Je retiens qu'une mauvaise gestion des entrées peut compromettre un routeur 5G. Il faut vérifier les mises à jour pour ces équipements.",
+          "device": "Routeur 5G"
+        },
+        "en": {
+          "title": "Tozed Kangwei ZLT X300 5G CPE Router Vulnerability",
+          "summary": "A vulnerability affects the Tozed Kangwei ZLT X300 and X300A 5G CPE routers up to version V7.0.0.0. It allows an attacker to inject arbitrary commands and achieve remote code execution.",
+          "analysis": "I note that command injection can lead to complete router compromise. I should verify if a vendor patch is available for this hardware.",
+          "device": "5G CPE Router"
+        },
+        "ar": {
+          "title": "ثغرة في موجه 5G Tozed Kangwei ZLT X300",
+          "summary": "تم اكتشاف ثغرة في موجه 5G من Tozed Kangwei الإصدارات ZLT X300 و X300A حتى الإصدار V7.0.0.0. تتيح للمهاجم حقن أوامر عشوائية وتلك التنفيذ عن بعد.",
+          "analysis": "ألاحظ أن حقن الأوامر يهدد أمان أجهزة الشبكة المنزلية. يجب التحقق من توفر تحديثات أمنية لهذه الموجهات.",
+          "device": "موجه 5G"
+        },
+        "zh": {
+          "title": "Tozed Kangwei ZLT X300 5G CPE 路由器漏洞",
+          "summary": "Tozed Kangwei ZLT X300 及 X300A 5G CPE 路由器（版本 V7.0.0.0 及以下）存在漏洞。攻击者可借此注入任意命令并执行代码。",
+          "analysis": "我注意到命令注入漏洞会危及网络设备安全。应当检查厂商是否发布了针对该硬件的更新。",
+          "device": "5G CPE 路由器"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-29T15:13:51.550795+00:00"
+    },
+    {
+      "id": "c42b52eaaadd27d19c09",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-15",
+      "date": "2026-12-15",
+      "source": "CISA",
+      "category": "vulnerability",
+      "kind": "feed",
+      "original_title": "Siemens SIMATIC S7-1500",
+      "excerpt": "View CSAF Summary SIMATIC S7-1500 devices contain two vulnerabilities in PUT/GET and BRCV SFB that could allow an unauthenticated remote attacker to disclose unintended memory contents or cause a denial-of-service condition, potentially compromising the confidentiality and availability of affected devices. Siemens has released new firmware versions",
+      "translations": {}
+    },
+    {
+      "id": "8c92ee27ddf085f6cd82",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
+      "date": "2026-12-15",
+      "source": "CISA",
+      "category": "vulnerability",
+      "kind": "ai",
+      "original_title": "Siemens SIMATIC S7 PLCs Web Server",
+      "excerpt": "View CSAF Summary SIMATIC S7-1500 devices contain multiple vulnerabilities in the integrated web server that could allow remote attackers to retain unauthorized access through active sessions or perform unintended PLC variable writes through cross-site request forgery. Successful exploitation could compromise the confidentiality, integrity, and ava",
+      "translations": {
+        "fr": {
+          "title": "Failles de sécurité dans le serveur web des automates Siemens SIMATIC S7",
+          "summary": "Des vulnérabilités touchent le serveur web intégré des automates SIMATIC S7-1500. Des attaquants distants peuvent garder un accès non autorisé ou modifier des variables via une attaque CSRF.",
+          "analysis": "Je retiens qu'un automate industriel mal protégé expose le réseau à des risques de compromission. Il faut vérifier les correctifs de sécurité fournis par Siemens.",
+          "device": "automates programmables industriels"
+        },
+        "en": {
+          "title": "Security Vulnerabilities in Siemens SIMATIC S7 PLC Web Servers",
+          "summary": "Vulnerabilities affect the integrated web server of SIMATIC S7-1500 devices. Remote attackers can retain unauthorized access or modify PLC variables using cross-site request forgery.",
+          "analysis": "I note that vulnerable industrial controllers risk remote manipulation. Administrators should verify and apply vendor security updates promptly.",
+          "device": "industrial programmable logic controllers"
+        },
+        "ar": {
+          "title": "ثغرات أمنية في خادم الويب لأجهزة التحكم Siemens SIMATIC S7",
+          "summary": "توجد ثغرات في خادم الويب المدمج لأجهزة SIMATIC S7-1500. يمكن للمهاجمين الحفاظ على وصول غير مصرح به أو تعديل المتغيرات عبر هجمات تزوير الطلبات.",
+          "analysis": "ألاحظ أن أجهزة التحكم الصناعية المعرضة للخطر تهدد أمن الشبكة. يجب التحقق من توفر تحديثات الأمان وتطبيقها.",
+          "device": "أجهزة التحكم الصناعية القابلة للبرمجة"
+        },
+        "zh": {
+          "title": "西门子 SIMATIC S7 PLC Web 服务器安全漏洞",
+          "summary": "SIMATIC S7-1500 设备的集成 Web 服务器存在多个漏洞。远程攻击者可通过活动会话保持未授权访问，或通过跨站请求伪造修改 PLC 变量。",
+          "analysis": "我注意到工业控制设备的漏洞可能导致远程篡改风险。管理员应当及时验证并应用厂商发布的修复补丁。",
+          "device": "工业可编程逻辑控制器"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-29T15:13:51.550795+00:00"
+    },
+    {
+      "id": "6825fd9bf9c77a4c5330",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14",
+      "date": "2026-12-15",
+      "source": "CISA",
+      "category": "vulnerability",
+      "kind": "feed",
+      "original_title": "Siemens SIMATIC S7 PLCs Web Server",
+      "excerpt": "View CSAF Summary SIMATIC S7-1500 devices contain two HTTP request smuggling vulnerabilities in the integrated web server that could allow an unauthenticated remote attacker to cause HTTP request desynchronization when the affected devices are deployed behind an intermediate HTTP proxy. This could potentially compromise the confidentiality and inte",
+      "translations": {}
     },
     {
       "id": "34d4aebbbdc025dc2e5c",
