@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-30T14:31:38.246522+00:00",
-  "last_success": "2026-12-30T14:31:38.246522+00:00",
+  "last_run": "2026-12-31T14:44:07.415984+00:00",
+  "last_success": "2026-12-31T14:44:07.415984+00:00",
   "ai_status": "unavailable",
   "sources": [
     {
@@ -65,6 +65,44 @@
     }
   ],
   "items": [
+    {
+      "id": "ba716f0bd7e73a89a9ef",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "date": "2026-12-30",
+      "source": "The Hacker News",
+      "category": "vulnerability",
+      "kind": "ai",
+      "original_title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+      "excerpt": "UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. The list of critical- and high-severity flaws is below - CVE-2026-162355 (CVSS score: 9.6) - An external control of file name or path vulnerability that could be exp",
+      "translations": {
+        "fr": {
+          "title": "Ubiquiti corrige une faille critique dans ses routeurs et passerelles UniFi",
+          "summary": "UniFi a publié des correctifs pour dix failles de sécurité dans UniFi OS, dont des bugs critiques permettant de contourner l'authentification et d'exposer des données sensibles.",
+          "analysis": "Je retiens qu'il faut mettre à jour les routeurs et passerelles pour bloquer ces accès non autorisés. Je dois vérifier si mes équipements sont concernés.",
+          "device": "UniFi Routers, Gateways, and Firewalls"
+        },
+        "en": {
+          "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers",
+          "summary": "UniFi released security updates for ten flaws in UniFi OS, including critical bugs that could expose sensitive data and bypass authentication.",
+          "analysis": "I note that we must update routers and gateways to block unauthorized access. I should check if my network hardware needs this patch.",
+          "device": "UniFi Routers, Gateways, and Firewalls"
+        },
+        "ar": {
+          "title": "أوبيكويتي تصحح ثغرة حرجة في تجاوز المصادقة لأجهزة توجيه يوني فاي",
+          "summary": "أصدرت يوني فاي تحديثات أمنية لمعالجة عشر ثغرات في نظام التشغيل، بما في ذلك أخطاء حرجة قد تكشف معلومات حسنة وتتجاوز المصادقة.",
+          "analysis": "أستنتج ضرورة تحديث أجهزة التوجيه لمنع الوصول غير المصرح به. يجب التحقق من حالة الأجهزة لدي.",
+          "device": "UniFi Routers, Gateways, and Firewalls"
+        },
+        "zh": {
+          "title": "Ubiquiti 修复 UniFi 路由器和网关中的严重身份验证绕过漏洞",
+          "summary": "UniFi 发布了安全更新以修复 UniFi OS 中的十个漏洞，包括可能泄露敏感信息并绕过身份验证的严重漏洞。",
+          "analysis": "我注意到必须更新路由器和网关以阻止未授权访问。我应该检查自己的网络设备是否需要修补。",
+          "device": "UniFi Routers, Gateways, and Firewalls"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-31T14:44:07.415984+00:00"
+    },
     {
       "id": "5afb29413c9a6b4e79ee",
       "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
@@ -158,10 +196,37 @@
       "date": "2026-12-15",
       "source": "CISA",
       "category": "vulnerability",
-      "kind": "feed",
+      "kind": "ai",
       "original_title": "Siemens SIMATIC S7-1500",
       "excerpt": "View CSAF Summary SIMATIC S7-1500 devices contain two vulnerabilities in PUT/GET and BRCV SFB that could allow an unauthenticated remote attacker to disclose unintended memory contents or cause a denial-of-service condition, potentially compromising the confidentiality and availability of affected devices. Siemens has released new firmware versions",
-      "translations": {}
+      "translations": {
+        "fr": {
+          "title": "Siemens SIMATIC S7-1500 : Vulnérabilités dans les blocs PUT/GET",
+          "summary": "Des failles de sécurité touchent les automates Siemens SIMATIC S7-1500. Un attaquant distant non authentifié peut lire de la mémoire ou provoquer un déni de service. L'éditeur a publié des mises à jour de firmware.",
+          "analysis": "Je retiens que les automates industriels connectés sont visés. Il faut vérifier l'application rapide des correctifs et restreindre l'accès réseau à ces équipements.",
+          "device": "Automates industriels"
+        },
+        "en": {
+          "title": "Siemens SIMATIC S7-1500: PUT/GET Vulnerabilities",
+          "summary": "Siemens SIMATIC S7-1500 devices contain vulnerabilities in PUT/GET and BRCV SFB. An unauthenticated remote attacker can disclose memory or cause a denial of service. Siemens has released firmware updates.",
+          "analysis": "I note that industrial controllers are targeted by remote attacks. It is essential to apply firmware updates quickly and secure the local network access.",
+          "device": "Industrial controllers"
+        },
+        "ar": {
+          "title": "Siemens SIMATIC S7-1500 ثغرات في أجهزة",
+          "summary": "تحتوي أجهزة Siemens SIMATIC S7-1500 على ثغرات أمنية تسمح لمهاجم عن بعد بالكشف عن الذاكرة أو التسبب في رفض الخدمة. أطلقت الشركة تحديثات جديدة للبرامج الثابتة.",
+          "analysis": "ألاحظ أن الأجهزة الصناعية مستهدفة. يجب التحقق من تطبيق التحديثات بسرعة وتقييد الوصول إلى الشبكة.",
+          "device": "وحدات التحكم الصناعية"
+        },
+        "zh": {
+          "title": "西门子 SIMATIC S7-1500 存在漏洞",
+          "summary": "西门子 SIMATIC S7-1500 设备存在漏洞，未经身份验证的远程攻击者可泄露内存内容或导致拒绝服务。官方已发布固件更新。",
+          "analysis": "我注意到工业控制器面临远程攻击风险。必须尽快检查并更新固件，限制对这些设备的网络访问。",
+          "device": "工业控制器"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-31T14:44:07.415984+00:00"
     },
     {
       "id": "8c92ee27ddf085f6cd82",
@@ -207,10 +272,37 @@
       "date": "2026-12-15",
       "source": "CISA",
       "category": "vulnerability",
-      "kind": "feed",
+      "kind": "ai",
       "original_title": "Siemens SIMATIC S7 PLCs Web Server",
       "excerpt": "View CSAF Summary SIMATIC S7-1500 devices contain two HTTP request smuggling vulnerabilities in the integrated web server that could allow an unauthenticated remote attacker to cause HTTP request desynchronization when the affected devices are deployed behind an intermediate HTTP proxy. This could potentially compromise the confidentiality and inte",
-      "translations": {}
+      "translations": {
+        "fr": {
+          "title": "Vulnérabilités dans le serveur web des automates Siemens SIMATIC S7",
+          "summary": "Des failles de type HTTP request smuggling touchent le serveur web intégré de certains appareils SIMATIC S7. Un attaquant distant non authentifié peut provoquer une désynchronisation des requêtes HTTP si l'appareil est placé derrière un proxy HTTP intermédiaire.",
+          "analysis": "Je retiens qu'un proxy mal configuré ou exposé peut compromettre la confidentialité et l'intégrité de l'automate. Je dois vérifier l'exposition de mes équipements industriels.",
+          "device": "Automates programmables industriels"
+        },
+        "en": {
+          "title": "Siemens SIMATIC S7 PLCs Web Server Vulnerabilities",
+          "summary": "SIMATIC S7-1500 devices contain two HTTP request smuggling vulnerabilities in their integrated web server. An unauthenticated remote attacker can cause HTTP request desynchronization when devices use an intermediate HTTP proxy.",
+          "analysis": "I note that using an intermediate proxy with these devices can lead to confidentiality and integrity risks. I should check the network exposure of industrial controllers.",
+          "device": "Industrial PLCs"
+        },
+        "ar": {
+          "title": "ثغرات في خادم الويب لأجهزة التحكم الآلي Siemens SIMATIC S7",
+          "summary": "تحتوي أجهزة SIMATIC S7 على ثغرتين في الخادم المدمج قد تسمح لمهاجم عن بعد بتعطيل مزامنة طلبات HTTP إذا كانت الأجهزة خلف وكيل وسيط.",
+          "analysis": "أستنتج أن استخدام وسيط شبكي قد يعرض سرية وسلامة وحدات التحكم الصناعية للخطر. يجب التحقق من إعدادات الأجهزة.",
+          "device": "وحدات التحكم الصناعية"
+        },
+        "zh": {
+          "title": "西门子 SIMATIC S7 PLC Web 服务器漏洞",
+          "summary": "SIMATIC S7-1500 设备的集成 Web 服务器中包含两个 HTTP 请求走私漏洞。当设备部署在中间 HTTP 代理后面时，未经身份验证的远程攻击者可能导致 HTTP 请求不同步。",
+          "analysis": "我注意到工业控制器如果通过中间代理暴露，可能会面临机密性和完整性风险。我需要检查网络配置。",
+          "device": "工业可编程逻辑控制器"
+        }
+      },
+      "model": "gemini-flash-lite-latest",
+      "analyzed_at": "2026-12-31T14:44:07.415984+00:00"
     },
     {
       "id": "34d4aebbbdc025dc2e5c",
